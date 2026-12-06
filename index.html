@@ -996,7 +996,7 @@ function route(){const h=location.hash.slice(1)||'welcome';let v=h;
   if(np){const n=P[ix+1],pv=P[ix-1];$('#stepT').textContent=ix===0?'Start here':'Step '+ix+' of '+(P.length-1)+': '+P[ix][1];
     $('#nextA').innerHTML=n?`Next: <b>${n[1]}</b> →`:'Back to the start <b>→</b>';$('#nextA').href='#'+(n?n[0]:'welcome');
     $('#prevA').style.visibility=pv?'visible':'hidden';if(pv)$('#prevA').href='#'+pv[0];}
-  if(v!=='store')window.scrollTo(0,0)}
+  window.scrollTo(0,0)}
 $('#fM').addEventListener('change',()=>{fillModels();renderGrid()});
 ['#fY','#fMo'].forEach(s=>$(s).addEventListener('change',renderGrid));
 $('#fK').addEventListener('input',renderGrid);$('#fGo').addEventListener('click',renderGrid);
