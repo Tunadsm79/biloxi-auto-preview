@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biloxi Auto Recycling preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Archivo+Narrow:wght@600;700&family=Saira+Condensed:wght@800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a busy, honest parts counter — direct, no fluff.
+   IDEA: the yard's own sales floor: vehicle lookup first, real parts on the shelf.
+   PICTURE: their real part photos as the shelf, under a bold black-red-blue header.
+   COLOUR and TYPE: their trucks and building: white, building-front gray, sign silver, light-bar amber; Archivo + Archivo Narrow.
+   LAYOUT: preview bar, store header, tabbed views (store, shops, dashboard, growth, marketing, about). */
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#121314);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#f1f1ef);--mute:light-dark(#5b5b58,#a9a9a4);--line:light-dark(#dddcd7,#2e2e2c);--red:#b45f0f;--blue:#3a3d40;--blk:#33363a;--ok:light-dark(#1d7a3e,#5fc282)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.pv{background:#f0a63a;color:#1b1b1b;font-size:14px}.pv .wrap{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;padding-block:8px}
+.pv b{font-weight:600}
+.hd{background:#0a0a0b;color:#fff;border-bottom:3px solid #000}.hd .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff}
+.logo .b{font:800 44px/0.9 "Archivo Narrow",sans-serif;color:#fff;border-bottom:6px solid var(--red)}
+.logo .n{font:900 clamp(21px,2.8vw,29px)/1 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.12em;color:#f2f3f4;text-shadow:1px 1px 0 #000,-1px -1px 0 #7d8186}
+.logo .n{display:inline-block;position:relative}.logo .n::after{content:"";display:block;height:11px;margin-top:5px;transform:skewX(-35deg);transform-origin:left;background:linear-gradient(90deg,#d7262e00,#d7262e 35%) 0 0/100% 4px no-repeat,linear-gradient(90deg,#d7262e00,#d7262e 60%) 20% 6px/70% 2px no-repeat,linear-gradient(90deg,#ffffff00,#ffffff88) 45% 10px/45% 1px no-repeat}
+.logo small{display:block;font:700 13px/1.2 Archivo,sans-serif;color:#f0a63a;letter-spacing:.06em;margin-top:5px}
+.glink{margin-left:auto;display:inline-flex;align-items:center;gap:8px;color:#e3e5e7;text-decoration:none;font-size:14px;font-weight:600;border:1px solid #3a3d40;border-radius:4px;padding:7px 12px}.glink:hover{border-color:#e3e5e7}.glink svg{width:22px;height:22px}
+.stock{margin-left:12px;border:1px solid #f0a63a66;border-radius:3px;padding:7px 12px;font-size:14px;color:#e3e5e7;white-space:nowrap}.stock b{color:#f0a63a}
+.hd .contact{margin-left:18px;text-align:right;font-size:14px;color:#ddd}.hd .contact strong{color:#fff;font-size:18px;display:block}
+nav.tabs{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px #0000000f;position:sticky;top:0;z-index:5}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;align-items:center;padding-block:8px}
+nav.tabs .lbl{flex:none;font-size:13px;font-weight:600;color:var(--mute);margin-right:6px}
+nav.tabs a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;font-weight:700;font-size:14px;border-radius:3px;border:1px solid var(--line);background:var(--bg)}
+nav.tabs a:hover{border-color:var(--ink)}
+nav.tabs a.on{background:#f0a63a;border-color:#f0a63a;color:#1b1b1b}
+.view{display:none}.view.on{display:block}
+</style>
+<div class="pv"><div class="wrap"><b>Private preview for Biloxi Auto Recycling</b><span>Prepared by Demian San Martin, Gulfport. Parts and photos come from your public eBay listings. Nothing here is live.</span></div></div>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="#welcome"><span><span class="n">BILOXI AUTO RECYCLING</span><small>Clean used auto parts since 1976</small></span></a>
+  <a class="glink" href="#garage"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30v-5l4-8c.6-1.2 1.8-2 3.2-2h21.6c1.4 0 2.6.8 3.2 2l4 8v5"/><path d="M4 30h40v5a2 2 0 0 1-2 2h-3M9 37H6a2 2 0 0 1-2-2"/><circle cx="14" cy="36" r="3.5"/><circle cx="34" cy="36" r="3.5"/></svg><span id="glinkT">My Garage</span></a>
+  <div class="stock"><b>7,040 parts</b> on the shelf</div>
+  <div class="contact"><strong>228-392-4980</strong>13464 Scruggs Ln, Biloxi · Mon–Fri 8–5</div>
+</div></header>
+<nav class="tabs"><div class="wrap" id="tabs">
+  <span class="lbl">Explore this preview:</span><a href="#welcome">Start</a><a href="#store">Store</a><a href="#garage">My Garage</a><a href="#dashboard">Your dashboard</a><a href="#shops">Repair shops</a><a href="#growth">Growth report</a><a href="#marketing">Marketing plan</a><a href="#about">About me</a>
+</div></nav>
+
+<style>
+.hero{background-color:#26292c;background-image:linear-gradient(27deg,#1d1f21 5px,transparent 5px),linear-gradient(207deg,#1d1f21 5px,transparent 5px),linear-gradient(27deg,#2b2e31 5px,transparent 5px),linear-gradient(207deg,#2b2e31 5px,transparent 5px),linear-gradient(90deg,#24272a 10px,transparent 10px),linear-gradient(#26292c 25%,#222528 25%,#222528 50%,transparent 50%,transparent 75%,#2e3134 75%,#2e3134);background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0;background-size:20px 20px;box-shadow:inset 0 30px 60px -30px #000a,inset 0 -30px 60px -30px #000a}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding-block:28px 32px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(34px,5vw,52px)}.since{display:inline-block;color:#f0a63a;font:700 15px/1 "Archivo Narrow",sans-serif;letter-spacing:.08em;border:1px solid #f0a63a88;border-radius:3px;padding:7px 10px;margin-bottom:14px}.hero h1 em{font-style:normal;color:#f0a63a}
+.hero p{color:#d6d6d6;max-width:46ch;margin:10px 0 0}
+.finder{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:6px;padding:18px;box-shadow:0 10px 30px #0003}
+.finder h3{margin-bottom:12px}.fr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.finder select,.finder input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:4px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.finder .kw{margin-top:10px;display:flex;gap:10px}.finder .kw input{flex:1}
+.btn{min-height:46px;padding:0 18px;border:0;border-radius:4px;background:var(--red);color:#fff;font-weight:700}
+.btn.alt{background:var(--blue)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;padding-block:18px;font-weight:600;font-size:15px}
+.trust span::before{content:"";display:inline-block;width:9px;height:9px;background:var(--red);margin-right:8px;transform:rotate(45deg)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.fr{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-welcome">
+<style>
+.wl{background-color:#16181b;background-image:linear-gradient(27deg,#111315 5px,transparent 5px),linear-gradient(207deg,#111315 5px,transparent 5px),linear-gradient(27deg,#1c1f22 5px,transparent 5px),linear-gradient(207deg,#1c1f22 5px,transparent 5px),linear-gradient(90deg,#15171a 10px,transparent 10px),linear-gradient(#16181b 25%,#131518 25%,#131518 50%,transparent 50%,transparent 75%,#1d2023 75%,#1d2023);background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0;background-size:20px 20px;color:#e3e5e7}
+.wl .wrap{padding-block:clamp(44px,7vw,96px)}
+.wl .for{font:900 clamp(14px,1.4vw,17px)/1 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.16em;color:#f0a63a}
+.wl h2{font:900 clamp(40px,6.4vw,84px)/.98 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff;margin-top:14px;max-width:16ch}
+.wl h2 em{font-style:normal;color:#f0a63a}
+.wl p{font-size:clamp(17px,1.8vw,21px);color:#cfd1d3;max-width:58ch;margin:18px 0 0}
+.wl .by{margin-top:18px;font-size:15px;color:#a9adb1}.wl .by b{color:#fff}
+.wl .go{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:52px;padding:0 26px;border-radius:4px;background:#f0a63a;color:#111;font-weight:800;text-decoration:none;font-size:17px}
+.wk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(30px,4vw,48px)}
+.wk3 div{border:1px solid #33363a;border-radius:8px;padding:18px;background:#0d0e10cc}
+.wk3 b{display:block;font:900 clamp(32px,4vw,48px)/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#f0a63a}
+.wk3 span{display:block;margin-top:8px;color:#cfd1d3;font-size:15px}
+.tour{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tour a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;transition:border-color .15s,transform .15s}
+.tour a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tour i{font:900 30px/1 "Saira Condensed","Archivo Narrow",sans-serif;font-style:normal;color:#b45f0f}
+.tour b{display:block;font-size:18px;margin-bottom:4px}.tour span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.wk3,.tour{grid-template-columns:1fr}}
+</style>
+<div class="wl"><div class="wrap">
+  <div class="for">PREPARED FOR BILOXI AUTO RECYCLING</div>
+  <h2>Your parts. Your store. <em>Your customers.</em></h2>
+  <p>You already pull, clean and list thousands of good parts. This preview shows what it looks like when your own store sells them, Google sends buyers to it, and someone local runs it with you.</p>
+  <div class="by">Prepared by <b>Demian San Martin</b>, Coastal Mississippi Systems · Gulfport, MS · December 2026</div>
+  <a class="go" href="#store">Start the tour →</a>
+  <div class="wk3">
+    <div><b>7,040</b><span>Parts you have listed on eBay today</span></div>
+    <div><b>$6.68</b><span>More you keep on a typical part sold on your own store instead of eBay</span></div>
+    <div><b>~30 of 122</b><span>Listings that show the actual part up front</span></div>
+  </div>
+</div></div>
+<div class="wrap gsec">
+  <h2 class="sec-h">What's inside</h2>
+  <p class="h3sub">Seven short sections. Click any one, or follow them in order.</p>
+  <div class="tour">
+    <a href="#store"><i>1</i><div><b>Your store</b><span>Your real parts, searched by vehicle.</span></div></a>
+    <a href="#garage"><i>2</i><div><b>My Garage</b><span>A customer's car on display, and the parts that fit it.</span></div></a>
+    <a href="#dashboard"><i>3</i><div><b>Your dashboard</b><span>What sold, what to pull, and a line to me.</span></div></a>
+    <a href="#shops"><i>4</i><div><b>Repair shops</b><span>A shop counter that never closes.</span></div></a>
+    <a href="#growth"><i>5</i><div><b>Growth report</b><span>What your listings tell us, and the first fixes.</span></div></a>
+    <a href="#marketing"><i>6</i><div><b>Marketing plan</b><span>Why your own store pays, and the first 90 days.</span></div></a>
+    <a href="#about"><i>7</i><div><b>About me</b><span>Who you'd be working with, and the offer.</span></div></a>
+  </div>
+</div>
+</section>
+<section class="view" id="v-store">
+<div class="hero"><div class="wrap">
+  <div><div class="since">50 years on Scruggs Lane · 1976–2026</div><h1>Good used parts, <em>pulled by people who know cars.</em></h1><p>Search by your vehicle, see the actual part you'll get, and check out here. Or swing by Biloxi and pick it up.</p></div>
+  <div class="finder"><h3>Shop by vehicle</h3>
+    <div class="fr"><select id="fY" aria-label="Year"></select><select id="fM" aria-label="Make"></select><select id="fMo" aria-label="Model"></select></div>
+    <div class="kw"><input id="fK" placeholder="Part name, e.g. mirror, radio, wheel" aria-label="Part name"><button class="btn" id="fGo">Search</button></div>
+  </div>
+</div></div>
+<style>
+.garage{background:light-dark(#eceef0,#141517);padding:22px 0;border-bottom:1px solid var(--line)}
+.garage .wrap{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;padding:20px 24px;background:var(--card);border:1px solid light-dark(#d9dce0,#2c2f33);border-radius:10px;box-shadow:0 10px 28px #0000001a,0 1px 3px #00000014;max-width:calc(1240px - 2*max(4vw,16px));width:calc(100% - 2*max(4vw,16px))}
+.garage .gl{display:flex;align-items:center;gap:14px;font:500 14px/1.2 Archivo,sans-serif;color:var(--mute);flex:1 1 320px}
+.garage .gl svg{width:46px;height:46px;flex:none}
+.garage .gl b{display:block;font:500 clamp(18px,1.9vw,21px)/1.25 Archivo,sans-serif;color:var(--ink);margin-top:3px}
+.garage .acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gbtn{min-height:40px;padding:0 20px;border-radius:4px;border:0;background:#171a20;color:#fff;font-weight:500;font-size:14px;transition:background .15s}
+.gbtn:hover{background:#393c41}.gbtn.o{background:light-dark(#f4f4f4,#2a2b2e);color:var(--ink)}.gbtn.o:hover{background:light-dark(#e8e8e8,#35363a)}
+.gbtn:disabled{background:light-dark(#f4f4f4,#2a2b2e);color:var(--mute);cursor:default}
+.gcar{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:4px;padding:0 4px 0 14px;min-height:40px;background:var(--card)}
+.gcar.on{border-color:var(--ink)}.gcar button{border:0;background:transparent;color:var(--ink);font-weight:500;font-size:14px;padding:0}
+.gcar .x{color:var(--mute);font-size:18px;width:30px;height:30px}.gcar .x:hover{color:var(--ink)}
+.fitb{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--ok);border-radius:3px;padding:3px 7px;margin-bottom:2px}
+.nofit{display:inline-block;align-self:flex-start;font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:2px 7px;margin-bottom:2px}
+.fitbox{border-radius:6px;padding:12px 14px;margin-top:14px;font-weight:600}.fitbox.y{background:light-dark(#e3f3e8,#13301d);color:light-dark(#145a2c,#8fe0aa)}.fitbox.n{background:light-dark(#fbeaea,#3a1616);color:light-dark(#8a1f1f,#f3a5a5)}
+</style>
+<div class="garage" id="garage"><div class="wrap" id="gbody"></div></div>
+<div class="wrap">
+  <div class="trust"><span id="tCount">7,040 parts listed</span><span>6-month standard warranty</span><span>Ships UPS or freight</span><span>Free pickup in Biloxi</span><span>Serving the Coast, New Orleans and Mobile</span></div>
+</div>
+
+<style>
+.sec{padding-block:clamp(24px,3.5vw,44px)}.sec h2{margin-bottom:6px}.sub{color:var(--mute);margin:0 0 18px}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.ind{font-family:"Saira Condensed","Archivo Narrow",sans-serif;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#111}:root[data-theme=dark] .ind{color:#f2f3f4}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile2{position:relative;border:0;padding:0;border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:#222;color:#fff;text-align:left}
+.tile2.all{background:var(--blk)}.tile2.all::after{display:none}.tile2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}.tile2:hover img{transform:scale(1.04)}
+.tile2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#000c)}
+.tile2 span{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font:700 clamp(17px,1.8vw,21px)/1.15 "Archivo Narrow",sans-serif}
+.vchips{display:flex;flex-wrap:wrap;gap:8px}.vchips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:42px;font-size:15px;font-weight:600}
+.vchips button:hover{border-color:var(--ink)}
+.row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}.card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#ddd}
+.card .bd{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}.card .cat{font-size:12px;font-weight:700;color:var(--red)}.card .pt{font-weight:600;line-height:1.3}
+.card .fit{font-size:14px;color:var(--mute)}.card .pr{margin-top:auto;align-self:flex-start;position:relative;font:800 20px/1 "Archivo Narrow",sans-serif;white-space:nowrap;background:#f0a63a;color:#1b1b1b;padding:7px 12px 7px 22px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}.card .pr::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}.card .ref{font-size:12px;color:var(--mute);margin-bottom:6px}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.alt{background:light-dark(#efefed,#18191a)}
+#results{display:none}#results.on{display:block}
+@media(max-width:1000px){.row6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.row6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.how{box-shadow:0 6px 18px #0000000d;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden}
+.how div{padding:16px 18px;border-right:1px solid var(--line)}.how div:last-child{border-right:0}
+.how b{display:block;font:800 22px/1.1 "Archivo Narrow",sans-serif}.how b i{font-style:normal;color:#b45f0f;margin-right:6px}
+.how p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.yard{background:var(--blk);color:#fff}.yard .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.yard h2{color:#fff}.yard h2 span{display:block;color:#e3e5e7;letter-spacing:.12em;font-size:clamp(18px,2vw,22px);margin-bottom:10px}
+.yard p{color:#cfd1d3;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats div{border:1px solid #55585c;border-radius:6px;padding:14px}.stats b{display:block;font:800 clamp(28px,3.4vw,38px)/1 "Archivo Narrow",sans-serif;color:#f0a63a;white-space:nowrap}.stats span{font-size:14px;color:#cfd1d3}
+@media(max-width:820px){.stock{margin-left:0;order:3}.hd .contact{margin-left:auto}.how{grid-template-columns:repeat(2,minmax(0,1fr))}.how div:nth-child(2){border-right:0}.how div:nth-child(-n+2){border-bottom:1px solid var(--line)}.yard .wrap{grid-template-columns:1fr}}
+</style>
+<div class="wrap" style="padding-bottom:8px"><div class="how">
+  <div><b><i>1</i>Pulled</b><p>Off a late-model car in our yard, by someone who knows what it is.</p></div>
+  <div><b><i>2</i>Cleaned</b><p>Every part is cleaned before it goes on the shelf.</p></div>
+  <div><b><i>3</i>Tagged and shelved</b><p>Stored indoors in our 10,000 sq ft warehouse, ready to go.</p></div>
+  <div><b><i>4</i>Shipped or picked up</b><p>UPS or freight to your door, or free pickup in Biloxi.</p></div>
+</div></div>
+<div id="home">
+  <div class="alt" id="shopby"><div class="wrap sec">
+    <div class="shead"><div><h2 class="ind">Shop by part</h2><p class="sub">Every part sorted by what it is.</p></div></div>
+    <div class="tiles" id="tiles"></div>
+  </div></div>
+  <div class="wrap sec">
+    <h2>What's in the yard right now</h2><p class="sub">The vehicles we have the most parts off of.</p>
+    <div class="vchips" id="vchips"></div>
+  </div>
+<div class="yard"><div class="wrap sec">
+  <div><h2><span>BILOXI AUTO RECYCLING</span>Fifty years of the same promise: clean parts, and the right one.</h2>
+  <p>Since 1976 we've been pulling late-model foreign and domestic parts for drivers and repair shops across the Coast, New Orleans and Mobile. Call us, stop by the counter, or shop right here.</p></div>
+  <div class="stats"><div><b>1976</b><span>Pulling parts in Biloxi</span></div><div><b>10,000</b><span>Square feet of clean, indoor parts storage</span></div><div><b>7,040</b><span>Parts listed online today</span></div><div><b>4.7 ★</b><span>From about 400 customer reviews</span></div></div>
+</div></div>
+  <div class="alt"><div class="wrap sec">
+    <div class="shead"><div><h2>Just pulled</h2><p class="sub">Off the car, cleaned up and on the shelf.</p></div><button class="btn ghost" id="seeAll">See all parts</button></div>
+    <div class="row6" id="fresh"></div>
+  </div></div>
+</div>
+<div class="wrap sec" id="results">
+  <div class="shead"><div><h2 id="rTitle">Parts</h2><p class="sub" id="rc"></p></div><button class="btn ghost" id="clr">Back to store</button></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" style="margin-top:16px">This preview carries 20 of your parts: the ones with a clear photo of the part. The live store would carry all 7,040.</p>
+</div>
+</section>
+
+<style>
+.pd .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding-block:28px 48px}
+.pd img{width:100%;border-radius:6px;border:1px solid var(--line);background:#ddd}
+.pd .crumb{font-size:14px;color:var(--mute);margin-bottom:8px}.pd .crumb a{color:var(--blue)}
+.pd h2{font-size:clamp(26px,3.4vw,38px)}.pd .fitbig{font-size:18px;margin:10px 0;font-weight:600}
+.pd .price{font:800 44px/1 "Archivo Narrow",sans-serif;margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-top:14px}
+.box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.box dt{color:var(--mute)}.box dd{margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:6px;font-weight:600;display:none;z-index:9;max-width:90vw}
+@media(max-width:820px){.pd .wrap{grid-template-columns:1fr}}
+</style>
+<section class="view pd" id="v-part"><div class="wrap" id="pdBody"></div></section>
+
+<style>
+.band{padding-block:clamp(28px,4vw,56px)}.lead{font-size:clamp(19px,1.8vw,21px);line-height:1.45;font-weight:500;max-width:60ch;color:var(--ink);margin:14px 0 0}.lead b{color:#b45f0f}.xnote{display:inline-block;margin-top:14px;background:light-dark(#fdf0dc,#3a2c17);color:light-dark(#7a420a,#f0c27a);border-radius:4px;padding:6px 10px;font-size:14px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}.tile h3{margin-bottom:6px}
+.tile p{margin:0;color:var(--mute)}
+form.q{display:grid;gap:10px;max-width:560px}form.q input,form.q textarea,form.q select{min-height:46px;border:1px solid var(--line);border-radius:4px;padding:10px;background:var(--card);color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}@media(max-width:820px){.split{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-shops">
+<style>
+.sh-top{background:#0a0a0b;color:#fff}
+.sh-photo{position:relative;background:#0a0a0b;min-height:clamp(380px,40vw,500px);display:flex;align-items:center;overflow:hidden}
+.sh-photo:after{content:"";position:absolute;top:0;bottom:0;left:40%;right:0;background:url(counter.jpg) 25% 35%/cover no-repeat}
+.sh-photo:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0a0a0b 0%,#0a0a0b 40%,rgba(10,10,11,0) 54%)}
+.sh-photo .wrap{z-index:2}
+.sh-photo .wrap{position:relative;width:100%;padding-block:clamp(36px,5vw,64px)}.sh-photo .wrap>div{max-width:560px}
+.sh-photo small{position:absolute;z-index:2;right:10px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.5);padding:2px 6px;border-radius:3px}
+.sh-top h2{font:900 clamp(30px,4vw,50px)/1.02 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#fff}
+.sh-top h2 em{font-style:normal;color:#f0a63a}.sh-top p{color:#d6d8da;font-size:clamp(17px,1.6vw,19px);max-width:46ch;margin:14px 0 0}
+.sh-strip{border-top:3px solid #f0a63a;background:#0a0a0b}.sh-strip .wrap{padding-block:20px}
+.sh-strip .prom{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:820px){.sh-photo{min-height:0;align-items:flex-end;padding-top:230px}.sh-photo:after{left:0;bottom:auto;height:300px;background-position:30% 40%}.sh-photo:before{background:linear-gradient(180deg,rgba(10,10,11,0) 0,rgba(10,10,11,0) 200px,#0a0a0b 300px)}.sh-photo small{top:8px;bottom:auto}.sh-strip .prom{grid-template-columns:1fr}}
+.prom{display:grid;gap:10px}.prom div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;border:1px solid #2c2f33;border-radius:6px;padding:12px 14px;background:#141517}
+.prom i{width:44px;height:44px;border-radius:4px;background:#f0a63a;color:#111;display:grid;place-items:center;font:900 20px/1 "Saira Condensed",sans-serif;font-style:normal}
+.prom b{display:block;color:#fff}.prom span{font-size:14px;color:#b9bcbf}
+.vsrch{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.vtabs{display:flex;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;overflow-x:auto}.vtabs button{flex:none;padding:12px 16px;color:var(--mute);border:0;border-bottom:3px solid transparent;background:none;font:inherit;cursor:pointer;min-height:44px}.vtabs button:hover{color:var(--ink)}.vtabs button.on{color:var(--ink);border-color:#f0a63a}
+.vrow.vm{display:none}.vrow.vm.on{display:flex}@media(max-width:600px){.vrow.vm.on{flex-wrap:wrap}.vrow.vm .btn{flex:1 1 100%}}.vrow select{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:4px;padding:0 10px;background:var(--bg);color:var(--ink);font:inherit}
+.pt-none{background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:14px;font-size:14px;color:var(--mute);margin-top:10px}.pt-none b{color:var(--ink)}
+.vrow{display:flex;gap:8px;padding:14px}.vrow input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:4px;padding:0 12px;background:var(--bg);color:var(--ink);letter-spacing:.04em}
+.vmatch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:0 14px 14px;padding:0 0 12px;border-radius:8px;overflow:hidden;background:light-dark(#eef7f1,#132a1c);border:1px solid light-dark(#cfe7d7,#1f4a30)}
+.vmatch .vimg{grid-column:1/-1;position:relative;background:#e9ecef}.vmatch .vimg img{display:block;width:100%;aspect-ratio:2.15/1;object-fit:cover}.vmatch .vimg small{position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:3px}.vmatch>div:not(.vimg){padding:6px 0 0 14px}.vmatch .vok{margin-right:14px}
+.vmatch svg{width:44px;height:44px;color:var(--ok)}.vmatch b{display:block;font-size:17px}.vmatch span{font-size:14px;color:var(--mute)}
+.vok{font-size:12px!important;font-weight:700;color:#fff!important;background:var(--ok);border-radius:3px;padding:4px 8px}
+.shopid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:linear-gradient(180deg,#17181b,#0d0e10);border:1px solid #000;border-radius:10px;padding:16px 18px;margin-top:10px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.mono{position:relative;background:#0a0a0b;border:2px solid #f0a63a;border-radius:6px;padding:9px 14px 8px;text-align:center;min-width:150px;box-shadow:0 0 0 3px #0a0a0b,0 0 0 4px #3a3b3f}
+.mono:before{content:"";position:absolute;left:10px;right:10px;top:-2px;height:4px;background:#d7262e;transform:skewX(-20deg)}
+.mono b{display:block;font:900 26px/.95 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.mono i{display:block;font:800 10.5px/1 "Archivo Narrow",sans-serif;letter-spacing:.22em;color:#f0a63a;text-transform:uppercase;margin-top:5px;font-style:normal}
+.mono em{display:block;border-top:1px solid #3a3b3f;margin-top:6px;padding-top:5px;font:700 9.5px/1 "Archivo Narrow",sans-serif;letter-spacing:.18em;color:#a7a9ae;text-transform:uppercase;font-style:normal}
+.sname b{display:block;font:900 22px/1.05 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase}.sname span{font-size:13px;color:#a7a9ae}
+.shopid .sstats span{color:#a7a9ae}.shopid .sstats b{color:#fff}
+.sstats{display:flex;gap:22px}.sstats b{display:block;font:800 22px/1 "Archivo Narrow",sans-serif}.sstats span{font-size:12px;color:var(--mute)}
+#ptSeg{display:flex;width:100%;margin:16px 0 14px;padding:5px;gap:4px;background:#0a0a0b;border-radius:8px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);border-bottom:3px solid #f0a63a}
+#ptSeg button{flex:1 1 auto;color:#c9cbcf;font:800 15px/1 "Archivo Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;min-height:44px;padding:0 14px;cursor:pointer}
+#ptSeg button:hover{color:#fff;background:#1d1e21}
+#ptSeg button.on{background:#f0a63a;color:#0a0a0b;box-shadow:none}
+#ptSeg .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;border-radius:10px;background:#d7262e;color:#fff;font:800 12px/1 "Archivo",sans-serif;font-style:normal;letter-spacing:0;vertical-align:1px}.ppane{display:none}.ppane.on{display:block}
+.olist{display:grid;gap:10px}.oi{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+.oi img{width:72px;height:72px;object-fit:cover;border-radius:6px}.oi b{display:block}.oi .m{font-size:13px;color:var(--mute)}
+.trk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:11px;color:var(--mute);text-align:center}
+.trk span{border-top:4px solid light-dark(#dfe2e5,#33363a);padding-top:6px}.trk span.d{border-color:var(--ok);color:var(--ink);font-weight:600}
+.alist{display:grid;gap:8px}.al{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.al .ad{width:10px;height:10px;border-radius:50%;background:#b9bcbf}.al.new .ad{background:#f0a63a;box-shadow:0 0 0 4px #f0a63a33}
+.al b{display:block}.al span{font-size:13px;color:var(--mute)}.al .at{white-space:nowrap}
+.follow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px}.follow span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.pcard2{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}.pcard2 h4{margin:0 0 12px;font-size:17px}
+@media(max-width:820px){.shopid{grid-template-columns:minmax(0,1fr)}.mono{justify-self:start}.sstats{grid-column:1/-1}.oi{grid-template-columns:56px minmax(0,1fr)}.oi img{width:56px;height:56px}.trk{grid-column:1/-1}}
+.pt-res{display:grid;gap:10px;margin-top:12px}.pt-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+.pt-row img{width:72px;height:72px;object-fit:cover;border-radius:4px}.pt-row .nm{font-weight:600;line-height:1.3}.pt-row .mt{font-size:13px;color:var(--mute)}
+.pt-row .pp{text-align:right;white-space:nowrap}.pt-row .pp s{font-size:13px;color:var(--mute)}.pt-row .pp b{display:block;font:800 20px/1.1 "Archivo Narrow",sans-serif}
+.pt-row .pp button{margin-top:4px;min-height:36px;padding:0 12px;border:0;border-radius:3px;background:#0a0a0b;color:#fff;font-weight:700;font-size:14px}
+.vin{display:flex;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px}
+.vin input{flex:1;min-height:42px;border:1px solid var(--line);border-radius:4px;padding:0 10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,monospace}
+.vin .ok{flex-basis:100%;font-size:14px;color:var(--ok);font-weight:600}
+.side h4{margin:0 0 8px;font-size:15px}.side .it{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.st{font-size:12px;font-weight:700;padding:3px 8px;border-radius:3px;white-space:nowrap;color:#fff;background:#3a3d40}.st.a{background:#b45f0f}.st.g{background:var(--ok)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;border-top:4px solid #f0a63a}.steps b{display:block;font:800 19px/1.15 "Archivo Narrow",sans-serif;margin-bottom:6px}.steps p{margin:0;color:var(--mute);font-size:15px}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.wins div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}.wins b{display:block;font-size:17px;margin-bottom:4px}.wins p{margin:0;color:var(--mute)}
+.how2{background:#0a0a0b;color:#e3e5e7}.how2 .sec-h{color:#fff}.h2sub{color:#a9adb1;margin:8px 0 0}
+.tl{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.tl li{position:relative;padding:44px 20px 0 0;counter-increment:s}
+.tl li::before{content:counter(s);position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;background:#f0a63a;color:#111;font:800 15px/30px Archivo,sans-serif;text-align:center;z-index:1}
+.tl li::after{content:"";position:absolute;top:14px;left:30px;right:0;height:2px;background:#3a3d40}.tl li:last-child::after{display:none}
+.tl b{display:block;color:#fff;font:700 18px/1.2 Archivo,sans-serif;margin-bottom:6px}.tl p{margin:0;color:#b9bcbf;font-size:15px;max-width:30ch}
+.wins2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.wins2 div{padding:22px 24px 22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px}
+.wins2 div:nth-child(odd){border-right:1px solid var(--line)}.wins2 div:nth-child(even){padding-left:24px}
+.wins2 .ic{grid-row:1/3;font:900 28px/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#b45f0f}
+.wins2 b{font-size:18px}.wins2 p{margin:4px 0 0;color:var(--mute)}
+@media(max-width:820px){.tl{grid-template-columns:1fr;gap:22px}.tl li{padding:0 0 0 44px}.tl li::after{display:none}.wins2{grid-template-columns:1fr}.wins2 div:nth-child(odd){border-right:0}.wins2 div:nth-child(even){padding-left:0}}
+.sec-h{font:900 clamp(24px,3vw,32px)/1.05 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.wins{grid-template-columns:1fr}}
+@media(max-width:520px){.pt-row{grid-template-columns:56px minmax(0,1fr)}.pt-row img{width:56px;height:56px}.pt-row .pp{grid-column:1/-1;text-align:left;display:flex;gap:12px;align-items:center}}
+</style>
+<div class="sh-top">
+<div class="sh-photo"><div class="wrap">
+  <div><h2>The shop counter that <em>never closes.</em></h2>
+  <p>Body and repair shops already call you for parts. A shop account lets them look up your yard by VIN, see the actual part, and order or ask for a quote, day or night. Their orders land on your dashboard, and Hollander keeps running the way it does now.</p></div>
+</div><small>Photo: Shixart1985, CC BY 2.0, mirrored</small></div>
+<div class="sh-strip"><div class="wrap">
+  <div class="prom">
+    <div><i>1</i><span><b>Search your yard by VIN</b>The right part for the exact vehicle on their lift.</span></div>
+    <div><i>2</i><span><b>Order after hours</b>A shop can order at 9 p.m. and it's on your list at 8 a.m.</span></div>
+    <div><i>3</i><span><b>Reorder in one click</b>Their past orders are saved, so repeat buys take seconds.</span></div>
+  </div>
+</div></div>
+</div>
+
+<div class="wrap band">
+  <h2 class="sec-h">What a repair shop sees when they log in</h2>
+  <div class="demo"><div class="dbar"><span class="dots"><i></i><i></i><i></i></span><span>Biloxi Auto Recycling · Shop account</span><span class="dtag">Example of what a shop sees</span></div><div class="dbody">
+    <p class="dnote">Sample shop, made up for this preview. The parts are real listings of yours.</p>
+    <div class="shopid">
+      <div class="mono" aria-label="Sample shop logo"><b>Magnolia St.</b><i>Collision &amp; Repair</i><em>Body · Paint · Mechanical</em></div>
+      <div class="sname"><b>Magnolia Street Collision</b><span>Auto body &amp; repair · Gulfport, MS · Shop account since Jan 2027</span></div>
+      <div class="sstats"><div><b>14</b><span>Orders this year</span></div><div><b>$2,386</b><span>Spent this year</span></div><div><b>2</b><span>On order now</span></div></div>
+    </div>
+    <div class="seg" id="ptSeg"><button class="on" data-q="find">Find parts</button><button data-q="order">On order <em class="cnt">2</em></button><button data-q="hist">Purchase history</button><button data-q="alert">Yard alerts <em class="cnt">3</em></button><button data-q="prof">Profile</button></div>
+
+    <div class="ppane on" id="pq-find"><div class="split" style="margin-top:0">
+      <div>
+        <div class="vsrch">
+          <div class="vtabs" id="vtabs" role="tablist"><button type="button" class="on" data-m="vin">VIN</button><button type="button" data-m="ymm">Year / make / model</button><button type="button" data-m="part">Part name</button></div>
+          <div class="vrow vm on" id="vm-vin"><input placeholder="Enter a 17-digit VIN" aria-label="VIN"><button class="btn" data-demo="In the live portal, this decodes the VIN and searches your whole yard.">Search yard</button></div>
+          <div class="vrow vm" id="vm-ymm"><select aria-label="Year"><option>2019</option><option>2020</option><option>2021</option></select><select aria-label="Make"><option>Ram</option><option>Chevrolet</option><option>Ford</option><option>Nissan</option><option>Toyota</option></select><select aria-label="Model"><option>1500</option><option>2500</option></select><button class="btn" data-demo="In the live portal, this searches your yard for that year, make and model.">Search yard</button></div>
+          <div class="vrow vm" id="vm-part"><input id="ptq" placeholder="Type a part, like mirror or transmission" aria-label="Part name"><button class="btn" id="ptqb" type="button">Search yard</button></div>
+          <div class="vmatch"><div class="vimg"><img src="ram2019.jpg" alt="2019 Ram 1500 Laramie crew cab, black" loading="lazy"><small>Photo: Kevauto, CC BY-SA 4.0</small></div><div><b>2019 Ram 1500</b><span id="vmsub">Matched from VIN ending in 4471 · 2 parts in stock</span></div><span class="vok">Matched</span></div>
+        </div>
+        <div class="pt-res" id="ptres"></div>
+      </div>
+      <div class="side">
+        <h4>Open quote requests</h4>
+        <div class="it"><span>2017 Camry · passenger headlamp</span><span class="st a">Checking yard</span></div>
+        <div class="it"><span>2020 Silverado · tailgate</span><span class="st">Quoted</span></div>
+        <div class="it"><span>2018 Altima · front bumper cover</span><span class="st g">Ready for pickup</span></div>
+      </div>
+    </div></div>
+
+    <div class="ppane" id="pq-order"><div class="olist" id="olist"></div></div>
+
+    <div class="ppane" id="pq-hist"><table class="own stack"><thead><tr><th>Date</th><th>Part</th><th>Ref #</th><th>Delivery</th><th class="n">Price</th><th></th></tr></thead><tbody id="hrows"></tbody></table></div>
+
+    <div class="ppane" id="pq-alert">
+      <p class="note" style="margin:0 0 12px">Vehicles this shop follows. When one comes into the yard, they hear about it first.</p>
+      <div class="alist">
+        <div class="al new"><span class="ad"></span><div><b>2019 Nissan Altima just arrived</b><span>Front-end damage · body panels and interior being pulled now</span></div><span class="at">Today, 9:12 AM</span></div>
+        <div class="al new"><span class="ad"></span><div><b>2018 Chevrolet Equinox just arrived</b><span>Rear damage · front end, engine and electrical available</span></div><span class="at">Yesterday</span></div>
+        <div class="al"><span class="ad"></span><div><b>2017 Toyota Camry, coming in this week</b><span>Matches your open quote for a passenger headlamp</span></div><span class="at">Mon</span></div>
+      </div>
+      <div class="follow"><b>You follow:</b><span>Nissan Altima</span><span>Chevrolet Equinox</span><span>Toyota Camry</span><span>Ram 1500</span><button class="btn ghost" style="min-height:34px;padding:0 12px;font-size:13px" data-demo="In the live portal, the shop picks makes and models to follow.">+ Follow a vehicle</button></div>
+    </div>
+
+    <div class="ppane" id="pq-prof"><div class="split" style="margin-top:0">
+      <div class="pcard2"><h4>Shop profile</h4><dl class="spec"><dt>Shop</dt><dd>Magnolia Street Collision</dd><dt>Contact</dt><dd>Shop manager</dd><dt>Email</dt><dd>orders@sample-shop.example</dd><dt>Phone</dt><dd>On file</dd><dt>Website</dt><dd>sample-shop.example</dd><dt>Pricing</dt><dd>Shop pricing, set by Biloxi Auto</dd><dt>Delivery</dt><dd>Free local delivery</dd></dl></div>
+      <div class="pcard2"><h4>Signing up takes a minute</h4><p class="note" style="margin-top:0">All a shop needs to start:</p>
+        <form class="q" onsubmit="return false"><input placeholder="Shop name" aria-label="Shop name"><input placeholder="Your name" aria-label="Your name"><input placeholder="Email" aria-label="Email"><input placeholder="Phone" aria-label="Phone"><input placeholder="Website (optional)" aria-label="Website"><button class="btn" data-demo="In the live portal, Biloxi Auto approves the account and sets its pricing.">Request a shop account</button></form>
+      </div>
+    </div></div>
+  </div></div>
+</div>
+
+<div class="how2"><div class="wrap band">
+  <h2 class="sec-h">How it works</h2>
+  <p class="h2sub">Four steps from a shop's screen to your counter.</p>
+  <ol class="tl">
+    <li><b>A shop signs up</b><p>From your store or a link you send. You approve every account.</p></li>
+    <li><b>You set their pricing</b><p>Regular or shop pricing, account by account. Your call.</p></li>
+    <li><b>They order or ask</b><p>In stock, they order. Not listed, they send a quote request with the VIN.</p></li>
+    <li><b>You pull and deliver</b><p>It shows on your dashboard with the Ref #. Delivery run, UPS or pickup.</p></li>
+  </ol>
+</div></div>
+<div class="wrap band">
+  <h2 class="sec-h">What it does for you</h2>
+  <div class="wins2">
+    <div><span class="ic">01</span><b>Fewer phone calls</b><p>The easy "do you have it" calls answer themselves. Your counter staff handle the ones that need a person.</p></div>
+    <div><span class="ic">02</span><b>Shops keep coming back</b><p>When ordering from you is the easiest option, shops don't go searching somewhere else.</p></div>
+    <div><span class="ic">03</span><b>Orders while you're closed</b><p>Evening and weekend orders are waiting every morning instead of going to another yard.</p></div>
+    <div><span class="ic">04</span><b>Know your best customers</b><p>See which shops buy the most and what they buy, so you know who to take care of.</p></div>
+  </div>
+</div>
+
+<div class="alt"><div class="wrap band">
+  <div class="split" style="margin-top:0">
+    <div><h2 class="sec-h">Try the quote request</h2><p class="note">Demo form: nothing is sent.</p>
+      <form class="q" id="qf"><input required placeholder="Shop name" aria-label="Shop name"><input placeholder="VIN (optional)" aria-label="VIN"><input required placeholder="Year, make, model" aria-label="Vehicle"><input required placeholder="Part needed" aria-label="Part"><textarea rows="3" placeholder="Notes (side, color, options)" aria-label="Notes"></textarea><button class="btn">Send request</button></form>
+    </div>
+    <div class="tile"><h3>Why it matters</h3><p>Right now every order outside eBay depends on someone answering the phone. A shop portal takes the easy orders off the phone and keeps those shops buying from you instead of searching somewhere else at 9 p.m.</p></div>
+  </div>
+</div></div>
+</section>
+
+
+<style>
+.demo{margin-top:26px;border-radius:10px;overflow:hidden;border:1px solid #2a2d30;box-shadow:0 18px 40px #0003;background:light-dark(#e9ebed,#1d1f21)}
+.dbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--blk);color:#e3e5e7;padding:10px 16px;font-size:14px;font-weight:600}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#6b6f73}
+.dtag{margin-left:auto;background:#f0a63a;color:#1b1b1b;border-radius:4px;padding:3px 8px;font-size:13px}
+.dbody{padding:clamp(14px,2.4vw,24px)}.dbody .kpis{margin-top:0}.kband{margin:10px 0 22px;padding:14px;border-radius:8px;background:light-dark(#c8cdd2,#2a2d30);box-shadow:inset 0 2px 6px #00000026,0 1px 0 #ffffffa0}.kband .kpi{box-shadow:0 4px 12px #0000002e;border:0;border-top:4px solid transparent}.kband .kpi b{color:light-dark(#1b1b1b,#fff)}.kband .kpi:first-child{border-top-color:#f0a63a}.dnote{margin:0;font-size:13px;color:var(--mute)}
+.dlow{margin-top:18px}.dcard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;align-items:end;height:200px;margin-top:14px}
+.wk .c{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.wk .st{display:flex;flex-direction:column-reverse;border-radius:3px 3px 0 0;overflow:hidden}.wk .st i{display:block}
+.wk .t{font-size:12px;font-weight:700;margin-bottom:4px;white-space:nowrap}.wk .l{font-size:12px;color:var(--mute);margin-top:4px}
+.sold{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.sold a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px}
+.sold img{width:64px;height:64px;object-fit:cover;border-radius:4px}.sold b{display:block;font-size:14px;line-height:1.25}.sold span{font-size:13px;color:var(--mute)}
+@media(max-width:520px){.wk .t{display:none}.sold{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}.kpi b{display:block;font:800 clamp(26px,3vw,34px)/1 "Archivo Narrow",sans-serif;margin-top:6px;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:13px;font-weight:600;color:#fff;background:var(--blue)}.tag.r{background:var(--red)}.tag.g{background:var(--ok)}
+.msgs .m{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px}.msgs .m small{color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+<section class="view" id="v-dashboard"><div class="wrap band">
+  <h2>Everything on one screen, every morning</h2>
+  <p class="lead">Your own dashboard shows <b>what sold and where</b>, <b>what needs pulling</b>, anything out of sync, and a direct line to me.</p>
+  <div class="demo"><div class="dbar"><span class="dots"><i></i><i></i><i></i></span><span>Biloxi Auto Recycling · Dashboard</span><span class="dtag">Example of what you'd see</span></div><div class="dbody">
+  <p class="dnote">Example numbers for this preview. The parts in the pull list are real listings of yours.</p>
+  <div class="kband">
+  <div class="kpis">
+    <div class="kpi"><span>Sales this week</span><b>$4,812</b><span>38 orders</span></div>
+    <div class="kpi"><span>Your store</span><b>$1,265</b><span>11 orders, no eBay fees</span></div>
+    <div class="kpi"><span>eBay</span><b>$2,977</b><span>23 orders</span></div>
+    <div class="kpi"><span>Shop accounts</span><b>$570</b><span>4 orders</span></div>
+  </div>
+  </div>
+  <div class="split">
+    <div><h3 style="margin-bottom:10px">To pull and ship today</h3><table class="stack"><thead><tr><th>Part</th><th>Ref #</th><th>Sold on</th><th class="n">Price</th></tr></thead><tbody id="pull"></tbody></table></div>
+    <div><h3 style="margin-bottom:10px">Sync and messages</h3>
+      <div class="msgs">
+        <div class="m"><span class="tag g">In sync</span> 7,040 parts match eBay. Last check 6 minutes ago.</div>
+        <div class="m"><span class="tag r">Needs you</span> 2 store orders sold today: mark them sold in Hollander so they come off eBay.</div>
+        <div class="m"><strong>Demian:</strong> Google approved 412 more parts for Shopping overnight. 3 were turned down for missing photos; I'll fix those today.<br><small>Today, 7:12 AM</small></div>
+      </div>
+      <form class="q" id="mf"><textarea rows="2" placeholder="Message Demian" aria-label="Message"></textarea><button class="btn alt">Send</button></form>
+    </div>
+  </div>
+  <div class="split dlow">
+    <div class="dcard"><div class="shead"><h3>Sales by week</h3><div class="leg"><span><i style="background:#b45f0f"></i>Your store</span><span><i style="background:#3a3d40"></i>eBay</span><span><i style="background:#8a9096"></i>Shop accounts</span></div></div>
+      <div class="wk" id="wk"></div><p class="dnote">Last 8 weeks. Store sales start in week 3, when the store goes live.</p></div>
+    <div class="dcard"><div class="shead"><h3>Just sold</h3><span class="dnote">Today and yesterday</span></div><div class="sold" id="sold"></div></div>
+  </div>
+  </div></div>
+</div></section>
+
+<style>
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}@media(max-width:820px){.find{grid-template-columns:1fr}}
+.hb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.hb .t{height:22px;background:var(--line);border-radius:3px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--blue)}.hb .t i.r{background:var(--red)}
+.hb .v{text-align:right;white-space:nowrap;font-weight:600}
+.big{font:800 clamp(44px,7vw,72px)/1 "Archivo Narrow",sans-serif;color:var(--red)}
+ol.fx{padding-left:20px}ol.fx li{margin-bottom:10px}
+</style>
+<section class="view" id="v-growth">
+<style>
+.gr-top{background:#0a0a0b;color:#e3e5e7}.gr-top .wrap{padding-block:clamp(30px,4vw,54px)}
+.gr-top h2{font:900 clamp(30px,4.2vw,50px)/1.02 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#fff;max-width:28ch}
+.gr-top h2 em{font-style:normal;color:#f0a63a}
+.gr-top p{font-size:clamp(17px,1.6vw,19px);color:#cfd1d3;max-width:62ch;margin:14px 0 0}
+.pubnote{margin-top:20px;max-width:70ch;border:1px solid #f0a63a88;border-left:4px solid #f0a63a;border-radius:6px;padding:12px 16px;background:#1d1709;color:#e3e5e7;font-size:16px}.pubnote b{color:#f0a63a}
+.gk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.gk div{border:1px solid #2c2f33;border-radius:8px;padding:16px;background:#141517}
+.gk b{display:block;font:900 clamp(28px,3.4vw,40px)/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#f0a63a;white-space:nowrap}
+.gk span{display:block;margin-top:6px;font-size:14px;color:#b9bcbf}
+.gsec{padding-block:clamp(30px,4vw,54px)}.gsec .sec-h{margin-bottom:6px}.gsec .h3sub{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.pbars{display:grid;gap:10px;max-width:860px}
+.pb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
+.pb .t{height:34px;background:light-dark(#eceef0,#232528);border-radius:4px;overflow:hidden}.pb .t i{display:block;height:100%;background:#3a3d40;border-radius:4px}
+.pb.hl .t i{background:#f0a63a}.pb.hl span:first-child{font-weight:700}
+.pb .v{text-align:right;font-weight:700;white-space:nowrap}
+.fd{display:grid;gap:0;border-top:1px solid var(--line)}
+.fd>div{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,.8fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.fd .n{font:900 40px/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#b45f0f}
+.fd b{display:block;font-size:19px;margin-bottom:6px}.fd p{margin:0;color:var(--mute)}
+.fd .do{background:light-dark(#fdf3e3,#2a2116);border-radius:6px;padding:12px 14px;font-size:15px}.fd .do strong{display:block;font-size:12px;letter-spacing:.04em;color:#b45f0f;margin-bottom:3px}
+.mm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.mm .hb .t i{background:#3a3d40}.mm h3{font-size:18px;margin-bottom:10px}
+.next{background:#0a0a0b;color:#e3e5e7}.next .sec-h{color:#fff}.next .h3sub{color:#a9adb1}
+.nx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nx div{border:1px solid #2c2f33;border-top:3px solid #f0a63a;border-radius:6px;padding:16px;background:#141517}.nx b{display:block;color:#fff;margin-bottom:6px}.nx p{margin:0;font-size:15px;color:#b9bcbf}
+.srcn{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.gk,.nx{grid-template-columns:repeat(2,minmax(0,1fr))}.fd>div{grid-template-columns:52px minmax(0,1fr)}.fd .do{grid-column:2}.mm{grid-template-columns:1fr}}
+</style>
+<div class="gr-top"><div class="wrap">
+  <h2>Almost <em>nine out of ten</em> of your parts are priced between $50 and $100.</h2>
+  <p>On December 6 I read 1,965 of your 7,040 eBay listings, and looked closely at the photos on 122 of them. Here's what stands out, and where I'd look first for more money.</p>
+  <div class="pubnote"><b>Built only from what's public.</b> I don't have your sales numbers, so read these as what I noticed from the outside. With your OK, I'll connect read-only to your eBay account, pull your last 90 days of sales, and come back with the real picture.</div>
+  <div class="gk">
+    <div><b>7,040</b><span>Parts listed on eBay</span></div>
+    <div><b id="gPct">89%</b><span>Priced $50 to $99.99</span></div>
+    <div><b id="gHigh">30</b><span>Parts over $200 in the sample</span></div>
+    <div><b>~30 of 122</b><span>Listings that show the part up front</span></div>
+  </div>
+</div></div>
+
+<div class="wrap gsec">
+  <h2 class="sec-h">How your prices are spread</h2>
+  <p class="h3sub">A radio, a headlamp and a body module all tend to land at the same price. That looks like a pricing formula, not prices checked part by part against what each one sells for.</p>
+  <div class="pbars" id="bands"></div>
+  <p class="srcn">Sample of 1,965 listings, eBay, December 6, 2026.</p>
+</div>
+
+<div class="alt"><div class="wrap gsec">
+  <h2 class="sec-h">What I found</h2>
+  <p class="h3sub">Each one comes with the first thing I'd do about it.</p>
+  <div class="fd">
+    <div><span class="n">01</span><div><b>Most photos don't show the part</b><p>Only about 30 of 122 listings show the part itself up front. Most lead with the wrecked donor car, many never show the part, and some show a different part of the car: a headlight listing with a seat, a body module with a mirror.</p></div><div class="do"><strong>FIRST MOVE</strong>Lead every listing with a photo of the part, and keep the donor car as the second photo.</div></div>
+    <div><span class="n">02</span><div><b>Prices follow a formula</b><p>Nearly everything sits in one narrow band, whatever the part is. Some of those parts sell for far more.</p></div><div class="do"><strong>FIRST MOVE</strong>Check your best-selling categories against real eBay sold prices and move the ones that are underpriced.</div></div>
+    <div><span class="n">03</span><div><b>Big-ticket parts are rare online</b><p>Only a handful of transmissions and drivetrain parts show up in the sample, topping out around $630.</p></div><div class="do"><strong>FIRST MOVE</strong>If engines and transmissions aren't already selling another way, list the best ones.</div></div>
+    <div><span class="n">04</span><div><b>Prices differ by channel</b><p>The same 2018 F150 17-inch wheel is $105 with free shipping on your Hollander store and $107.99 on eBay.</p></div><div class="do"><strong>FIRST MOVE</strong>One price everywhere, or a clear reason for the difference.</div></div>
+  </div>
+</div></div>
+
+<div class="wrap gsec">
+  <h2 class="sec-h">Where your inventory comes from</h2>
+  <p class="h3sub">Late-model imports and GM lead. This tells us which vehicle pages and ads to build first.</p>
+  <div class="mm"><div><h3>Most-listed makes</h3><div id="makes"></div></div><div><h3>Most-listed models</h3><div id="models"></div></div></div>
+</div>
+
+<div class="next"><div class="wrap gsec">
+  <h2 class="sec-h">Once your sales data is connected</h2>
+  <p class="h3sub">These need sales history, which comes once you connect your eBay account.</p>
+  <div class="nx">
+    <div><b>Fastest sellers</b><p>Which parts and vehicles sell quickest and for the most.</p></div>
+    <div><b>Auction buy list</b><p>The vehicles whose parts pay best, before you bid.</p></div>
+    <div><b>Money on the shelf</b><p>Valuable parts sitting in the yard that aren't listed yet.</p></div>
+    <div><b>Missed demand</b><p>Parts people search for that you don't stock.</p></div>
+  </div>
+</div></div>
+</section>
+
+
+<section class="view" id="v-marketing">
+<style>
+.mk-top{background:#0a0a0b;color:#e3e5e7}.mk-top .wrap{padding-block:clamp(30px,4vw,54px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}
+.mk-top h2{font:900 clamp(30px,4.2vw,50px)/1.02 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#fff}
+.mk-top h2 em{font-style:normal;color:#f0a63a}.mk-top p{font-size:clamp(17px,1.6vw,19px);color:#cfd1d3;margin:14px 0 0;max-width:56ch}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs div{border-radius:8px;padding:18px;background:#141517;border:1px solid #2c2f33}
+.vs .us{border-color:#f0a63a;background:#1d1709}
+.vs h4{margin:0 0 10px;font:700 15px/1.2 Archivo,sans-serif;color:#fff}
+.vs dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px 12px;margin:0;font-size:14px;color:#b9bcbf}.vs dd{margin:0;text-align:right;color:#e3e5e7;white-space:nowrap}
+.vs .keep{margin-top:12px;padding-top:12px;border-top:1px solid #2c2f33;display:flex;justify-content:space-between;align-items:baseline}
+.vs .keep b{font:900 32px/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#fff}.vs .us .keep b{color:#f0a63a}
+.vs .keep span{font-size:13px;color:#b9bcbf}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
+.calc label{display:block;font-weight:600;margin:14px 0 6px}.calc input[type=range]{width:100%;accent-color:#b45f0f}
+.calc .val{font:800 22px/1 "Archivo Narrow",sans-serif}
+.cout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;box-shadow:0 10px 28px #00000012}
+.cout .big{font:900 clamp(40px,6vw,64px)/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#b45f0f}
+.cout p{margin:8px 0 0;color:var(--mute)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.why b{display:block;font:900 clamp(30px,3.4vw,40px)/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#b45f0f}
+.why h4{margin:10px 0 6px;font-size:17px}.why p{margin:0;color:var(--mute);font-size:15px}
+.own{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.own th,.own td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:top}
+.own th{font-size:13px;color:var(--mute)}.own td:first-child{font-weight:600}.own td.y{color:var(--ok);font-weight:600}
+.plan90{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #2c2f33}
+.plan90>div{padding:22px 22px 0 0}.plan90>div+div{padding-left:22px;border-left:1px solid #2c2f33}
+.plan90 .m{font:900 14px/1 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.08em;color:#f0a63a}
+.plan90 h4{margin:8px 0 10px;font-size:19px;color:#fff}.plan90 ul{margin:0;padding-left:18px;color:#b9bcbf}.plan90 li{margin-bottom:7px}
+.src{font-size:13px;color:var(--mute);margin-top:18px;max-width:90ch}
+@media(max-width:900px){.mk-top .wrap,.calc{grid-template-columns:1fr}.why,.plan90{grid-template-columns:1fr}.plan90>div+div{padding-left:0;border-left:0;border-top:1px solid #2c2f33}}
+@media(max-width:520px){.vs{grid-template-columns:1fr}}
+</style>
+<div class="mk-top"><div class="wrap">
+  <div><h2>Every sale on your own store <em>keeps about $6.68 more</em> than the same sale on eBay.</h2>
+  <p>eBay takes about 11.5% of every parts sale, plus 40¢ an order. Your own store pays only the card fee, 2.9% plus 30¢. Here it is on your typical part, at $76.49.</p></div>
+  <div class="vs">
+    <div><h4>Sold on eBay</h4><dl><dt>Price</dt><dd>$76.49</dd><dt>eBay fee 11.5%</dt><dd>−$8.80</dd><dt>Per-order fee</dt><dd>−$0.40</dd></dl><div class="keep"><span>You keep</span><b>$67.29</b></div></div>
+    <div class="us"><h4>Sold on your store</h4><dl><dt>Price</dt><dd>$76.49</dd><dt>Card fee 2.9%</dt><dd>−$2.22</dd><dt>Per-order fee</dt><dd>−$0.30</dd></dl><div class="keep"><span>You keep</span><b>$73.97</b></div></div>
+  </div>
+</div></div>
+
+<div class="wrap gsec">
+  <h2 class="sec-h">What it adds up to</h2>
+  <p class="h3sub">Slide to your own numbers. This counts the fee difference only, before any new customers the store brings in.</p>
+  <div class="calc">
+    <div>
+      <label for="cP">Average part price: <span class="val" id="cPv">$76</span></label><input type="range" id="cP" min="30" max="400" step="1" value="76">
+      <label for="cN">Store orders a month: <span class="val" id="cNv">50</span></label><input type="range" id="cN" min="5" max="400" step="5" value="50">
+    </div>
+    <div class="cout"><div class="big" id="cOut">$4,008</div><p id="cSub">more a year kept on 50 store orders a month</p><p class="note" style="margin-top:12px">eBay figures use the Store rate for Parts & Accessories: 11.5% up to $1,000 plus 40¢ an order. eBay also charges its fee on shipping and sales tax, so the real gap is usually larger. Your Hollander eBay rate may differ; your eBay invoice shows it.</p></div>
+  </div>
+</div>
+
+<div class="alt"><div class="wrap gsec">
+  <h2 class="sec-h">Why online, why now</h2>
+  <p class="h3sub">More parts buyers start online every year, and Google will show your parts for free.</p>
+  <div class="why">
+    <div><b>15–20%</b><h4>of US vehicle parts sales are now online</h4><p>Expected to reach 20–25% in 2026. (ECDB, 2025)</p></div>
+    <div><b>~4×</b><h4>growth in online auto parts sales since 2016</h4><p>Growing more than six times faster than the overall aftermarket. (Lang Marketing)</p></div>
+    <div><b>$0</b><h4>to show your parts on Google</h4><p>Free listings appear in Search, Maps, YouTube, Lens and the Shopping tab. (Google)</p></div>
+  </div>
+</div></div>
+
+<div class="wrap gsec">
+  <h2 class="sec-h">eBay rents you customers. Your store keeps them.</h2>
+  <p class="h3sub">Keep eBay. It brings buyers. But every customer it brings belongs to eBay.</p>
+  <table class="own stack"><thead><tr><th></th><th>eBay</th><th>Your own store</th></tr></thead><tbody>
+    <tr><td>Fee on a $76 part</td><td>About $9.20</td><td class="y">About $2.52</td></tr>
+    <tr><td>Who owns the customer</td><td>eBay</td><td class="y">You</td></tr>
+    <tr><td>Email repeat buyers and shops</td><td>Not allowed outside eBay</td><td class="y">Yes</td></tr>
+    <tr><td>Your name and brand</td><td>A seller name on eBay's page</td><td class="y">Biloxi Auto Recycling, front and center</td></tr>
+    <tr><td>Shows up free on Google</td><td>Under eBay's name</td><td class="y">Under your name</td></tr>
+  </tbody></table>
+</div>
+
+<div class="next"><div class="wrap gsec">
+  <h2 class="sec-h">The first 90 days</h2>
+  <div class="plan90">
+    <div><span class="m">MONTH 1</span><h4>Launch</h4><ul><li>Store on your own web address, synced from eBay</li><li>Every part sent to Google's free listings</li><li>Part photo first on every listing</li><li>Google Business profile linked to the store</li></ul></div>
+    <div><span class="m">MONTH 2</span><h4>Vehicles and shops</h4><ul><li>Pages for your top vehicles: Altima, Sentra, F150, Malibu, Escape</li><li>Shop accounts opened for Coast repair and body shops</li><li>Pricing checked against eBay sold prices</li></ul></div>
+    <div><span class="m">MONTH 3</span><h4>Tune and grow</h4><ul><li>Small Google Shopping ad test on best sellers</li><li>Reorder emails to shops</li><li>Clear part pages so AI search answers point to you</li></ul></div>
+  </div>
+</div></div>
+
+<div class="wrap gsec">
+  <div class="split" style="margin-top:0"><div class="tile"><h3>What I report every month</h3><p>Store sales and orders, Google clicks, what sold, pricing changes made, and what's next. One page, plain numbers.</p></div>
+  <div class="tile"><h3>What stays the same for you</h3><p>Hollander and your eBay store keep running exactly as they do now. Nobody at the yard learns a new system.</p></div></div>
+  <p class="src">Sources: eBay Store fees, Parts & Accessories (ebay.com, checked December 2026); Shopify pricing, Basic plan online card rate (shopify.com); ECDB, US vehicle parts e-commerce, 2025; Lang Marketing via Auto Service World; Google Merchant Center help, free listings. Typical part price from a 1,965-listing sample of your eBay store, December 6, 2026.</p>
+</div>
+</section>
+
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}@media(max-width:820px){.ab{grid-template-columns:1fr}}
+.offer{background:var(--blk);color:#fff;border-radius:6px;padding:22px;border-top:6px solid var(--red)}.offer .p{font:800 40px/1 "Archivo Narrow",sans-serif;margin:10px 0}.offer p{color:#d6d6d6;margin:6px 0}
+.ab ul{padding-left:20px}.ab li{margin-bottom:8px}
+</style>
+<section class="view" id="v-about">
+<style>
+.ab-top{background:#0a0a0b;color:#e3e5e7}.ab-top .wrap{padding-block:clamp(34px,5vw,64px)}
+.ab-brand{font:900 clamp(15px,1.5vw,18px)/1 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.14em;color:#f0a63a}
+.ab-top h2{font:900 clamp(34px,5vw,60px)/1 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff;margin-top:12px}
+.ab-top h2 em{font-style:normal;color:#f0a63a}
+.ab-top p{font-size:clamp(17px,1.7vw,20px);color:#cfd1d3;max-width:60ch;margin:16px 0 0}
+.ab-top .sig{margin-top:22px;display:flex;gap:10px 24px;flex-wrap:wrap;font-size:15px;color:#b9bcbf}.ab-top .sig b{color:#fff}
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pil div{background:var(--card);border:1px solid var(--line);border-top:4px solid #f0a63a;border-radius:8px;padding:20px}
+.pil b{display:block;font:900 22px/1.1 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.03em;text-transform:uppercase;margin-bottom:8px}
+.pil p{margin:0;color:var(--mute);font-size:15px}
+.res{background:#0a0a0b;color:#e3e5e7}.res .sec-h{color:#fff}.res .h3sub{color:#a9adb1}
+.rg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.rbars{background:#141517;border:1px solid #2c2f33;border-radius:10px;padding:22px}
+.rb{margin-bottom:22px}.rb:last-child{margin-bottom:0}.rb h4{margin:0 0 10px;color:#fff;font-size:16px;display:flex;justify-content:space-between}
+.rb h4 span{font:900 26px/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#f0a63a}
+.rl{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:13px;color:#b9bcbf}
+.rl i{display:block;height:22px;border-radius:3px;background:#3a3d40;transform-origin:left;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}.rl.a i{background:#f0a63a}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.rk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rk div{background:#141517;border:1px solid #2c2f33;border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.rk b{font:900 clamp(32px,3.6vw,44px)/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#fff}.rk span{margin-top:6px;font-size:14px;color:#b9bcbf}
+.res .fn{font-size:13px;color:#8a8e92;margin-top:16px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.lst{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lst .tg{display:inline-block;margin:14px 16px 0;font-size:12px;font-weight:700;padding:4px 9px;border-radius:3px;color:#fff;background:#6b6f73}.lst.af .tg{background:var(--ok)}
+.lst .ph{display:grid;grid-template-columns:2fr 1fr;gap:6px;padding:12px 16px}.lst .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.lst .bd{padding:0 16px 16px}.lst h4{margin:4px 0 10px;font-size:17px;line-height:1.3}
+.lst ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}.lst li{margin-bottom:5px}
+.lst.bf h4{font-family:ui-monospace,monospace;font-size:14px;font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;counter-reset:f}
+.flow div{position:relative;padding:0 16px 0 0;counter-increment:f}
+.flow div::before{content:counter(f);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0a0a0b;color:#f0a63a;font:900 18px/1 "Saira Condensed",sans-serif;margin-bottom:12px;position:relative;z-index:1}
+.flow div::after{content:"";position:absolute;top:19px;left:40px;right:0;height:2px;background:var(--line)}.flow div:last-child::after{display:none}
+.flow b{display:block;font-size:16px;margin-bottom:4px}.flow p{margin:0;font-size:14px;color:var(--mute)}
+.booth{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.bstat{display:grid;gap:10px}.bstat div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:10px 14px}.bstat b{font:900 34px/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#b45f0f}.bstat span{font-size:14px;color:var(--mute)}
+.booth ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}.booth li{margin-bottom:6px}
+.offer2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.ofbox{background:#0a0a0b;color:#fff;border-radius:10px;padding:26px;border-top:6px solid #f0a63a}
+.ofbox .p{font:900 clamp(38px,4.6vw,54px)/1 "Saira Condensed","Archivo Narrow",sans-serif;color:#f0a63a;margin:10px 0 4px}
+.ofbox p{color:#cfd1d3;margin:6px 0}
+@media(max-width:900px){.pil{grid-template-columns:repeat(2,minmax(0,1fr))}.rg,.ba,.booth,.offer2{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:16px}.flow div{padding:0 0 0 54px}.flow div::before{position:absolute;left:0;top:0}.flow div::after{display:none}}
+@media(max-width:520px){.pil{grid-template-columns:1fr}}
+.brw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.brw .bn{display:block;background:#0a0a0b;border-radius:10px;overflow:hidden;border:1px solid #000;box-shadow:0 10px 24px -14px rgba(0,0,0,.6);text-decoration:none;color:#fff}
+.brw .bn img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
+.brw .bn span{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;font-size:14px;color:#cfd1d3;border-top:3px solid #c0392b}.brw .bn span b{color:#fff}
+.brw .bx{display:flex;flex-direction:column;gap:12px}
+.brw .bx p{margin:0;font-size:16px}.brw .bx ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}.brw .bx li{margin-bottom:5px}
+.brph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}.brph img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;display:block}
+@media(max-width:900px){.brw{grid-template-columns:1fr}}
+</style>
+<div class="ab-top"><div class="wrap">
+  <div class="ab-brand">COASTAL MISSISSIPPI SYSTEMS</div>
+  <h2>One person. A few businesses. <em>Full attention.</em></h2>
+  <p>I'm not an agency and I'm not selling you software. I run the online side of a few businesses I believe in, and I'm right down the road in Gulfport. When something needs talking through, I'll come sit down in your office.</p>
+  <div class="sig"><span><b>Demian San Martin</b>, founder</span><span>Gulfport, Mississippi</span><span>Salvage · e-commerce · marketing</span></div>
+</div></div>
+
+<div class="wrap gsec">
+  <h2 class="sec-h">What you're actually getting</h2>
+  <p class="h3sub">Someone who knows used parts from the yard floor up, and knows how to sell them online.</p>
+  <div class="pil">
+    <div><b>Salvage know-how</b><p>Years pulling, identifying and selling used parts, running a boatyard and turning wrenches. I speak yard.</p></div>
+    <div><b>E-commerce</b><p>Your store, eBay, Google Shopping and the sync between them, set up and run for you.</p></div>
+    <div><b>Marketing</b><p>Getting found on Google and in AI answers, shop accounts, and repeat buyers who come back.</p></div>
+    <div><b>Real service</b><p>A local person who answers, shows up, and sits down with you. Not a ticket number.</p></div>
+  </div>
+</div>
+
+<div class="wrap gsec">
+  <h2 class="sec-h">Something I built</h2>
+  <p class="h3sub">Bilge Rat Salvage Co. is a used marine parts store I built for the Gulf Coast. Go click around it. It's live.</p>
+  <div class="brw">
+    <a class="bn" href="https://bilgeratsalvageco.com/" target="_blank" rel="noopener"><img src="br-banner.jpg" alt="Bilge Rat Salvage Co. banner: Straight from the bilge. Used marine parts and boats, Mississippi Gulf Coast"><span><b>bilgeratsalvageco.com</b>Open the site &rarr;</span></a>
+    <div class="bx">
+      <p>Same idea I'm showing you here, built for boats instead of cars:</p>
+      <ul><li>Real photos of the actual part, not stock pictures</li><li>Parts sorted so a buyer finds what fits fast</li><li>Its own store on Shopify, not just an eBay page</li></ul>
+      <div class="brph"><img src="br-p1.jpg" alt="Diesel injection pump listed on Bilge Rat" loading="lazy"><img src="br-p2.jpg" alt="Outboard motor in its crate, listed on Bilge Rat" loading="lazy"><img src="br-p3.jpg" alt="Engine control module listed on Bilge Rat" loading="lazy"></div>
+    </div>
+  </div>
+</div>
+
+<div class="res"><div class="wrap gsec">
+  <h2 class="sec-h">115 days, side by side</h2>
+  <p class="h3sub">What happened when I took over a Gulf Coast marine salvage parts operation and ran it this way.</p>
+  <div class="rg">
+    <div class="rbars">
+      <div class="rb"><h4>Net eBay sales <span>+62%</span></h4>
+        <div class="rl"><span>Before</span><i style="width:46%"></i></div><div class="rl a"><span>After</span><i style="width:74.5%"></i></div></div>
+      <div class="rb"><h4>Parts sold <span>+117%</span></h4>
+        <div class="rl"><span>Before</span><i style="width:46%"></i></div><div class="rl a"><span>After</span><i style="width:100%"></i></div></div>
+    </div>
+    <div class="rk">
+      <div><b>447+</b><span>Parts listed and live</span></div>
+      <div><b>$161K+</b><span>In listed inventory value</span></div>
+      <div><b>115</b><span>Days, compared side by side</span></div>
+      <div><b>1</b><span>Person running it</span></div>
+    </div>
+  </div>
+  <p class="fn">Results reported from my own sales records for a marine salvage parts operation I built and run. Before and after bars are scaled to each other.</p>
+</div></div>
+
+<div class="wrap gsec">
+  <h2 class="sec-h">A listing, done right</h2>
+  <p class="h3sub">One of your real listings today, and how I'd write it.</p>
+  <div class="ba">
+    <div class="lst bf"><span class="tg">Today on eBay</span><div class="ph"><img src="327492439813_v.jpg" alt=""><img src="327492439813.jpg" alt=""></div><div class="bd"><h4>Driver Side View Mirror With Heated DK2 Opt Ukc Fits 19-25 CHEVROLET MALIBU 1733844</h4><ul><li>Leads with the donor car</li><li>Option codes in the title instead of plain words</li><li>Stock number takes up title space buyers search with</li></ul></div></div>
+    <div class="lst af"><span class="tg">How I'd list it</span><div class="ph"><img src="327492439813.jpg" alt=""><img src="327492439813_v.jpg" alt=""></div><div class="bd"><h4>2019–2025 Chevrolet Malibu Driver Side Mirror, Heated · Used OEM · $98.99</h4><ul><li>Photo of the part first, donor car second</li><li>Year, make, model and side up front, the way people search</li><li>Fitment, warranty and Ref # in the details, not the title</li><li>Same listing feeds your store, Google and eBay</li></ul></div></div>
+  </div>
+</div>
+
+<div class="alt"><div class="wrap gsec">
+  <h2 class="sec-h">How every part gets handled</h2>
+  <p class="h3sub">The same path every time, so nothing gets guessed and nothing gets lost.</p>
+  <div class="flow">
+    <div><b>Photographed</b><p>Same angles, same light, part first.</p></div>
+    <div><b>Identified</b><p>Numbers checked. Marked verified, likely or unknown. Never guessed.</p></div>
+    <div><b>Priced</b><p>From what the part actually sells for, not a formula.</p></div>
+    <div><b>Listed everywhere</b><p>Your store, Google and eBay from one record.</p></div>
+    <div><b>Tracked</b><p>Sold in one place, gone everywhere. You see it on your dashboard.</p></div>
+  </div>
+  <div class="booth">
+    <div class="bstat"><div><b>5</b><span>Cameras: four corners, one overhead</span></div><div><b>2</b><span>Rounds per part, flipped between</span></div><div><b>10</b><span>Photos per part, same angles every time</span></div></div>
+    <div><h3>The photo booth</h3><ul><li>Every part shot the same way on a clean white table</li><li>Two rounds, part flipped, so no side is hidden</li><li>Photos go straight into the part's record</li></ul><p class="note">The booth is being built for my own operation. Yours gets the same standard.</p></div>
+  </div>
+</div></div>
+
+<div class="wrap gsec">
+  <div class="offer2">
+    <div><h2 class="sec-h">Let's sit down</h2><p class="h3sub" style="margin-top:8px">Twenty minutes, in your office or mine. We walk through this preview together, and I ask a few questions about how phone sales and Hollander work at the yard today.</p></div>
+    <div class="ofbox"><h3 style="color:#fff">Founding client</h3><div class="p">$750 setup</div><p>Then $499 a month: your store, the eBay sync, your dashboard, Google listings, the shop portal, and monthly marketing and pricing work.</p><p>Your Shopify plan and any ad spend are billed to you directly.</p><p style="margin-top:12px"><strong>Demian San Martin</strong> · Coastal Mississippi Systems · Gulfport, MS</p></div>
+  </div>
+</div>
+</section>
+
+
+<section class="view" id="v-garage">
+<style>
+#v-garage{background:radial-gradient(90% 70% at 50% 42%,light-dark(#fbfbfb,#2b2d31) 0%,light-dark(#e9eaec,#18191b) 62%,light-dark(#dcdee1,#111214) 100%);min-height:80vh}
+.gp{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,52px) max(4vw,16px) 56px;text-align:center}
+.gp .k{font-size:14px;color:var(--mute);letter-spacing:.02em}
+.gp h2{font:400 clamp(34px,5vw,58px)/1.05 Archivo,sans-serif;letter-spacing:-.015em;margin-top:6px}
+.gp .sub2{color:var(--mute);margin:10px 0 0;font-size:16px}
+.stage{position:relative;margin:clamp(10px,2vw,24px) auto 0;max-width:980px}
+.car{position:relative;width:88%;margin:0 auto;animation:roll 1.1s cubic-bezier(.2,.7,.2,1) both}
+.car img{display:block;width:100%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 18px 22px #0000002e)}
+.car::after{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:12%;background:radial-gradient(closest-side,#00000059,#0000);z-index:0}
+.floor{height:2px;max-width:820px;margin:18px auto 0;background:linear-gradient(90deg,#0000,light-dark(#c9ccd0,#3a3d41),#0000)}
+@keyframes roll{from{opacity:0;transform:translateX(-6%)}to{opacity:1;transform:none}}
+.hot{position:absolute;z-index:2;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;text-decoration:none}
+.hot i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #171a2033,0 0 0 1px #171a20 inset}
+.hot i::after{content:"";display:block;width:6px;height:6px;margin:4px;border-radius:50%;background:#171a20}
+.hot span{background:light-dark(#ffffffe6,#1c1d20e6);color:var(--ink);font-size:13px;font-weight:500;padding:6px 10px;border-radius:4px;white-space:nowrap;box-shadow:0 2px 10px #0000001f;backdrop-filter:blur(4px)}
+.hot.l{flex-direction:row-reverse}
+.noimg{width:70%;margin:30px auto 0;aspect-ratio:16/6;border-radius:10px;border:1px dashed light-dark(#c4c6c9,#4a4d51);display:grid;place-items:center;color:var(--mute);font-size:14px}
+.specs{display:flex;justify-content:center;gap:clamp(22px,6vw,80px);flex-wrap:wrap;margin:26px 0 26px}
+.specs div b{display:block;font:500 clamp(24px,2.6vw,30px)/1 Archivo,sans-serif}.specs div span{font-size:13px;color:var(--mute)}
+.cars{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.cars button{min-height:40px;padding:0 18px;border-radius:4px;border:1px solid transparent;background:light-dark(#ffffffb3,#ffffff14);color:var(--ink);font-size:14px;font-weight:500}
+.cars button.on{border-color:var(--ink)}.cars button.add{background:#171a20;color:#fff}
+.addf{display:none;max-width:640px;margin:16px auto 0;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.addf.on{display:grid}.addf select{min-height:42px;border:1px solid var(--line);border-radius:4px;padding:0 10px;background:var(--card);color:var(--ink)}
+.rows{max-width:820px;margin:34px auto 0;text-align:left}.rows h3{font:500 20px/1.2 Archivo,sans-serif;margin-bottom:10px}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:16px 4px;border-top:1px solid light-dark(#d5d7da,#33363a)}
+.row:last-child{border-bottom:1px solid light-dark(#d5d7da,#33363a)}
+.row .th{width:84px;height:84px;object-fit:cover;border-radius:6px;background:#ddd}.row .n{font-weight:500}.row .m{font-size:13px;color:var(--mute)}.row .p{font:500 18px/1 Archivo,sans-serif;white-space:nowrap}
+.row button{min-height:36px;padding:0 16px;border-radius:4px;border:0;background:#171a20;color:#fff;font-size:13px;font-weight:500}
+.acc details{border-bottom:1px solid var(--line)}.acc details:last-child{border-bottom:0}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:12px minmax(0,1fr) 22px;gap:14px;align-items:center;padding:16px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;justify-self:center}
+.acc details[open] summary::after{transform:rotate(-135deg)}
+.acc .dot{width:12px;height:12px;border-radius:50%;background:#d7262e}
+.acc .st3 b{display:block;font-size:16px}.acc .st3 small{font-size:13px;color:var(--mute)}
+.acc ul{margin:0 0 16px 26px;padding-left:18px;color:var(--mute)}.acc li{margin-bottom:6px}
+.own2{max-width:1060px;margin:40px auto 0;text-align:left}
+.own2 h3{font:500 22px/1.2 Archivo,sans-serif;margin-bottom:6px}.own2 .lead2{color:var(--mute);margin:0 0 16px}
+.specbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-radius:12px;border:1px solid light-dark(#e3e5e8,#2c2f33);box-shadow:0 12px 30px #0000000f;overflow:hidden}
+.specbar div{padding:16px;border-right:1px solid var(--line)}.specbar div:last-child{border-right:0}
+.specbar b{display:block;font:500 20px/1.1 Archivo,sans-serif}.specbar span{font-size:12px;color:var(--mute)}
+.seg{display:inline-flex;gap:4px;background:light-dark(#e7e9ec,#232528);border-radius:8px;padding:4px;margin:26px 0 14px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:6px;padding:9px 16px;font-size:14px;font-weight:500;color:var(--mute);min-height:38px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0000001f}
+.pane{background:var(--card);border-radius:12px;border:1px solid light-dark(#e3e5e8,#2c2f33);box-shadow:0 12px 30px #0000000f;padding:22px}
+.rc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.rc:last-child{border-bottom:0}
+.rc .dot{width:12px;height:12px;border-radius:50%;background:#d7262e;margin-top:6px}.rc b{display:block}.rc span{font-size:14px;color:var(--mute)}
+.pb2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pb2 div{border:1px solid var(--line);border-radius:8px;padding:14px}.pb2 b{display:block;margin-bottom:4px}.pb2 span{font-size:14px;color:var(--mute)}
+.mi{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.mi input{width:150px;min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;font-size:18px;background:var(--bg);color:var(--ink)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 140px 120px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.mrow:last-child{border-bottom:0}
+.mrow .bar{height:8px;border-radius:4px;background:light-dark(#eceef0,#26282b);overflow:hidden}.mrow .bar i{display:block;height:100%;background:#171a20}.mrow.due .bar i{background:#d7262e}
+.mrow .st2{text-align:right;font-size:14px;font-weight:600;white-space:nowrap}.mrow.due .st2{color:#d7262e}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}.faq summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::after{content:"+";color:var(--mute);font-size:20px;line-height:1}.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 12px;color:var(--mute)}
+.srcs{font-size:12px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.specbar{grid-template-columns:repeat(3,minmax(0,1fr))}.specbar div:nth-child(3){border-right:0}.specbar div:nth-child(-n+3){border-bottom:1px solid var(--line)}.pb2{grid-template-columns:1fr}.mrow{grid-template-columns:minmax(0,1fr) 110px}.mrow .bar{display:none}}
+.pcards{max-width:1060px;margin:40px auto 0;text-align:left}.pcards h3{font:500 22px/1.2 Archivo,sans-serif;margin-bottom:14px}
+.pc{display:grid;grid-template-columns:260px minmax(0,1fr) 190px;gap:24px;background:var(--card);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px #0000000f,0 12px 30px #0000000f;border:1px solid light-dark(#e3e5e8,#2c2f33)}
+.pci{position:relative}.pci img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:#ddd}
+.pcap{position:absolute;left:8px;bottom:8px;right:8px;background:#000a;color:#fff;font-size:12px;padding:5px 8px;border-radius:4px}
+.fitok{display:inline-block;font-size:13px;font-weight:600;color:var(--ok);background:light-dark(#e8f5ec,#13301d);padding:4px 10px;border-radius:999px}
+.pcb h4{font:500 21px/1.25 Archivo,sans-serif;margin:10px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:light-dark(#f1f2f4,#26282b);color:var(--ink)}
+.pd2{margin:12px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:14px 0 0;font-size:14px}.spec dt{color:var(--mute)}.spec dd{margin:0}
+.pcp{display:flex;flex-direction:column;gap:8px;align-items:stretch;border-left:1px solid var(--line);padding-left:20px}
+.pcp b{font:500 30px/1 Archivo,sans-serif}.pcp span{font-size:13px;color:var(--ok);margin-bottom:6px}
+.pcp button{min-height:42px;border-radius:4px;border:0;background:#171a20;color:#fff;font-weight:500;font-size:14px}.pcp button.o{background:light-dark(#f1f2f4,#26282b);color:var(--ink)}
+@media(max-width:900px){.pc{grid-template-columns:160px minmax(0,1fr)}.pcp{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px;flex-direction:row;flex-wrap:wrap;align-items:center}.pcp b{margin-right:auto}.pcp span{margin:0}}
+@media(max-width:560px){.pc{grid-template-columns:1fr}.pci img{aspect-ratio:4/3}}
+.rmv{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;margin-top:10px}
+.credit{font-size:12px;color:var(--mute);margin-top:22px}
+@media(max-width:700px){.hot span{display:none}.addf{grid-template-columns:1fr}.row{grid-template-columns:64px minmax(0,1fr) auto}.row .th{width:64px;height:64px}.row button{grid-column:1/-1}}
+</style>
+<div class="gp" id="gp"></div>
+</section>
+<style>
+.nextp{background:var(--card);border-top:1px solid var(--line)}.nextp .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-block:22px}
+.nextp .k{font-size:14px;color:var(--mute)}.nextp a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;background:#0a0a0b;color:#fff;text-decoration:none;font-weight:700}
+.nextp a b{color:#f0a63a}.nextp .pr{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+<div class="nextp" id="nextp"><div class="wrap"><a class="pr" id="prevA" href="#store">← Back</a><span class="k" id="stepT"></span><a id="nextA" href="#shops">Next: <b>Repair shops</b> →</a></div></div>
+<style>
+.ask{background:#f0a63a;color:#1b1b1b}.ask .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px}
+.ask h2{font:900 clamp(22px,2.6vw,30px)/1.05 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#111}
+.ask p{margin:4px 0 0;font-size:16px}
+.ask .acts{display:flex;gap:10px;flex-wrap:wrap}.ask a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:3px;font-weight:700;text-decoration:none}
+.ask .a1{background:#0a0a0b;color:#fff}.ask .a2{border:2px solid #0a0a0b;color:#0a0a0b}
+.ft{background:#0a0a0b;color:#cfd1d3;font-size:15px;border-top:1px solid #2a2d30}.ft .wrap{padding-block:34px 18px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.ft .nm{font:900 22px/1 "Saira Condensed","Archivo Narrow",sans-serif;letter-spacing:.12em;color:#f2f3f4}
+.ft .sl{height:4px;width:200px;margin:8px 0 10px;background:linear-gradient(90deg,#d7262e00,#d7262e 40%);transform:skewX(-35deg)}
+.ft h4{margin:0 0 10px;color:#fff;font:700 15px/1.2 Archivo,sans-serif}.ft ul{list-style:none;margin:0;padding:0}.ft li{margin-bottom:7px}
+.ft a{color:#cfd1d3;text-decoration:none}.ft a:hover{color:#f0a63a}.ft .am{color:#f0a63a;font-weight:700}
+.fb{border-top:1px solid #26282b;margin-top:26px;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#8a8e92}
+@media(max-width:820px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+</style>
+<section class="ask"><div class="wrap">
+  <div><h2>Can't find it? We probably have it.</h2><p>Only a sample is shown here. Send the year, make, model or VIN and we'll check the yard.</p></div>
+  <div class="acts"><a class="a1" href="#shops">Request a part</a><span class="a2" style="display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:3px;font-weight:700">Call 228-392-4980</span></div>
+</div></section>
+<footer class="ft"><div class="wrap">
+  <div class="fg">
+    <div><div class="nm">BILOXI AUTO RECYCLING</div><div class="sl"></div><p style="margin:0;max-width:34ch">Late-model foreign and domestic parts, recycled, new and aftermarket. Serving the Coast, New Orleans and Mobile since 1976.</p></div>
+    <div><h4>Visit</h4><ul><li>13464 Scruggs Ln</li><li>Biloxi, MS 39532</li><li class="am">Mon–Fri 8–5</li></ul></div>
+    <div><h4>Call or write</h4><ul><li>228-392-4980</li><li>Toll free 1-800-647-8842</li><li>228-392-7978</li><li>sales@BiloxiAutoRecycling.com</li></ul></div>
+    <div><h4>Buying from us</h4><ul><li>6-month standard warranty</li><li>Extended and lifetime warranties</li><li>Ships UPS or freight</li><li>Free delivery to local repair shops</li><li>Financing available</li><li><a href="#shops">Repair shop accounts</a></li></ul></div>
+  </div>
+  <div class="fb"><span>© Biloxi Auto Recycling, Inc.</span><span>Store preview prepared by Demian San Martin, Coastal Mississippi Systems</span></div>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fixMake=m=>m==='Gmc'?'GMC':m;
+let D={items:[],stats:null};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)};
+const fits=i=>(i.y1===i.y2?i.y1:i.y1+'–'+i.y2)+' '+fixMake(i.make)+' '+i.model;
+function fillFinder(){
+  const ys=[];for(let y=2026;y>=1995;y--)ys.push(y);
+  $('#fY').innerHTML='<option value="">Year</option>'+ys.map(y=>`<option>${y}</option>`).join('');
+  const mk=[...new Set(D.items.map(i=>fixMake(i.make)))].sort();
+  $('#fM').innerHTML='<option value="">Make</option>'+mk.map(m=>`<option>${esc(m)}</option>`).join('');
+  fillModels();
+}
+function fillModels(){const m=$('#fM').value;const ms=[...new Set(D.items.filter(i=>!m||fixMake(i.make)===m).map(i=>i.model))].sort();
+  $('#fMo').innerHTML='<option value="">Model</option>'+ms.map(x=>`<option>${esc(x)}</option>`).join('')}
+let grp='',vmodel='',showAll=false;
+const card=i=>`<a class="card" href="#part-${esc(i.id)}"><img loading="lazy" src="${esc(i.id)}.jpg" alt=""><div class="bd">${car()?(fitsCar(i,car())?`<span class="fitb">✓ Fits your ${esc(car().model)}</span>`:""):""}<div class="cat">${esc(i.grp)}</div><div class="pt">${esc(i.part)}</div><div class="fit">Fits ${esc(fits(i))}</div><div class="ref">Ref # ${esc(i.ref)}</div><div class="pr">${money(i.price)}</div></div></a>`;
+function renderHome(){
+  $('#tiles').innerHTML=(D.groups||[]).map(([g,id])=>`<button class="tile2" data-g="${esc(g)}"><img loading="lazy" src="${esc(id)}.jpg" alt=""><span>${esc(g)}</span></button>`).join('')+'<button class="tile2 all" data-g=""><span>See all parts →</span></button>';
+  const ms=(D.stats&&D.stats.models||[]).map(m=>m[0]);
+  $('#vchips').innerHTML=ms.map(m=>`<button data-v="${esc(m)}">${esc(m)}</button>`).join('');
+  const pick=['327492439813','327492545357','327463819659','327485623096','366706851140','366859569250'];
+  $('#fresh').innerHTML=pick.map(id=>D.items.find(i=>i.id===id)).filter(Boolean).map(card).join('');
+}
+function renderGrid(){
+  const y=+$('#fY').value,m=$('#fM').value,mo=$('#fMo').value,k=$('#fK').value.trim().toLowerCase();
+  const active=showAll||grp||vmodel||y||m||mo||k;
+  $('#home').style.display=active?'none':'';$('#results').classList.toggle('on',!!active);
+  if(!active)return;
+  const L=D.items.filter(i=>(!grp||i.grp===grp)&&(!vmodel||i.model.toLowerCase()===vmodel.toLowerCase())&&(!y||(y>=i.y1&&y<=i.y2))&&(!m||fixMake(i.make)===m)&&(!mo||i.model===mo)&&(!k||i.part.toLowerCase().includes(k)));
+  const bits=[y,m,mo||vmodel].filter(Boolean).join(' ');
+  $('#rTitle').textContent=(grp||(k?'"'+$('#fK').value.trim()+'"':'')||'All parts')+(bits?' for '+bits:'');
+  $('#rc').textContent=L.length+(L.length===1?' part':' parts')+' found';
+  $('#grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">No parts in this preview match. In the live store, this search covers all 7,040 parts, and a shop can send a quote request.</div>';
+}
+function clearAll(){grp='';vmodel='';showAll=false;['#fY','#fM','#fK'].forEach(s=>$(s).value='');fillModels();renderGrid();window.scrollTo(0,0)}
+function renderPart(id){const i=D.items.find(x=>x.id===id);if(!i){location.hash='store';return}
+  $('#pdBody').innerHTML=`<div><img src="${esc(i.id)}.jpg" alt="">${i.v?`<p class="note" style="margin:12px 0 6px">Came off this vehicle</p><img src="${esc(i.id)}_v.jpg" alt="" style="max-width:55%">`:""}</div><div>
+  <div class="crumb"><a href="#store">Store</a> › ${esc(i.grp)}</div><h2>${esc(i.part)}</h2>
+  <div class="fitbig">Fits ${esc(fits(i))}</div>${car()?(fitsCar(i,car())?`<div class="fitbox y">✓ Fits your ${esc(carName(car()))}</div>`:`<div class="fitbox n">✗ Does not fit your ${esc(carName(car()))}</div>`):""}<div class="price">${money(i.price)}</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-demo="Checkout is turned off in this preview.">Add to cart</button><button class="btn ghost" data-demo="In the live store, this checks the VIN against the part's fitment.">Check my VIN</button></div>
+  <div class="box"><dl><dt>Condition</dt><dd>Used, removed from a vehicle</dd><dt>Warranty</dt><dd>6-month standard warranty</dd><dt>Delivery</dt><dd>Ships UPS or freight · free pickup in Biloxi</dd><dt>Ref #</dt><dd>${esc(i.ref)}</dd></dl></div>
+  <div class="box"><strong>Questions about fit?</strong> Call 228-392-4980 with your VIN, or send a quote request from a shop account.</div>
+  <p class="note"><a href="${esc(i.url)}">See this part's eBay listing</a></p></div>`;}
+function renderDash2(){
+  const W=[[0,2410,380],[0,2585,410],[310,2490,395],[540,2720,430],[690,2655,470],[880,2840,505],[1040,2905,530],[1265,2977,570]];
+  const mx=Math.max(...W.map(w=>w[0]+w[1]+w[2]));const col=['#b45f0f','#3a3d40','#8a9096'];
+  $('#wk').innerHTML=W.map((w,n)=>{const t=w[0]+w[1]+w[2];return `<div class="c"><div class="t">$${(t/1000).toFixed(1)}k</div><div class="st" style="height:${(t/mx*82).toFixed(1)}%">${[1,2,0].map(k=>`<i style="height:${(w[k]/t*100).toFixed(1)}%;background:${col[k]}"></i>`).join('')}</div><div class="l">W${n+1}</div></div>`}).join('');
+  const ids=['327463819659','327485662142','366691737204','327485634867'],ch=['Your store','eBay','Shop account','eBay'];
+  $('#sold').innerHTML=ids.map((id,n)=>{const i=D.items.find(x=>x.id===id);return i?`<a href="#part-${esc(i.id)}"><img src="${esc(i.id)}.jpg" alt=""><div><b>${esc(i.part)}</b><span>${money(i.price)} · ${ch[n]}</span></div></a>`:''}).join('');
+}
+function renderPortal(){const ids=['327485661053','366706851140'];
+  $('#ptres').innerHTML=ids.map(id=>D.items.find(i=>i.id===id)).filter(Boolean).map(i=>`<div class="pt-row"><img src="${esc(i.id)}.jpg" alt=""><div><div class="nm">${esc(i.part)}</div><div class="mt">Fits ${esc(fits(i))} · Ref # ${esc(i.ref)}</div></div><div class="pp"><s>${money(i.price)}</s><b>${money(Math.round(i.price*0.9*100)/100)}</b><button data-demo="Checkout is turned off in this preview.">Order</button></div></div>`).join('')}
+function renderDash(){const L=D.items.slice(0,6),src=['Your store','eBay','eBay','Shop account','Your store','eBay'];
+  $('#pull').innerHTML=L.map((i,n)=>`<tr><td>${esc(i.part)}<br><span class="note">${esc(fits(i))}</span></td><td>${esc(i.ref)}</td><td><span class="tag ${src[n]==='eBay'?'':'r'}">${src[n]}</span></td><td class="n">${money(i.price)}</td></tr>`).join('')}
+function bars(el,rows,max,cls){$(el).innerHTML=rows.map(([l,v])=>`<div class="hb"><span>${esc(l)}</span><span class="t"><i class="${cls||''}" style="width:${(v/max*100).toFixed(1)}%"></i></span><span class="v">${v.toLocaleString()}</span></div>`).join('')}
+function renderGrowth(){const s=D.stats;if(!s)return;const b=s.bands,tot=b.reduce((a,c)=>a+c,0);
+  $('#gPct').textContent=Math.round(b[1]/tot*100)+'%';$('#gHigh').textContent=(b[3]+b[4]);
+  const L=[['Under $50',b[0]],['$50 to $99',b[1]],['$100 to $199',b[2]],['$200 to $399',b[3]],['$400 and up',b[4]]],mx=Math.max(...b);
+  $('#bands').innerHTML=L.map(([l,v],n)=>`<div class="pb ${n===1?'hl':''}"><span>${l}</span><span class="t"><i style="width:${Math.max(v/mx*100,0.6).toFixed(1)}%"></i></span><span class="v">${v.toLocaleString()} · ${Math.round(v/tot*100)}%</span></div>`).join('');
+  bars('#makes',s.makes.map(([m,v])=>[fixMake(m),v]),s.makes[0][1]);bars('#models',s.models,s.models[0][1]);}
+function route(){const h=location.hash.slice(1)||'welcome';let v=h;
+  if(h.startsWith('part-')){v='part';renderPart(h.slice(5))}
+  if(!document.getElementById('v-'+v))v='welcome';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(v==='part'?'store':v)));
+  const ak=document.querySelector('.ask');if(ak)ak.style.display=(v==='store'||v==='part')?'':'none';
+  const P=[['welcome','Start'],['store','Store'],['garage','My Garage'],['dashboard','Your dashboard'],['shops','Repair shops'],['growth','Growth report'],['marketing','Marketing plan'],['about','About me']];
+  const ix=P.findIndex(p=>p[0]===(v==='part'?'store':v));const np=$('#nextp');
+  if(np){const n=P[ix+1],pv=P[ix-1];$('#stepT').textContent=ix===0?'Start here':'Step '+ix+' of '+(P.length-1)+': '+P[ix][1];
+    $('#nextA').innerHTML=n?`Next: <b>${n[1]}</b> →`:'Back to the start <b>→</b>';$('#nextA').href='#'+(n?n[0]:'welcome');
+    $('#prevA').style.visibility=pv?'visible':'hidden';if(pv)$('#prevA').href='#'+pv[0];}
+  if(v!=='store')window.scrollTo(0,0)}
+$('#fM').addEventListener('change',()=>{fillModels();renderGrid()});
+['#fY','#fMo'].forEach(s=>$(s).addEventListener('change',renderGrid));
+$('#fK').addEventListener('input',renderGrid);$('#fGo').addEventListener('click',renderGrid);
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;if(!grp)showAll=true;renderGrid();$('#results').scrollIntoView()});
+$('#vchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vmodel=b.dataset.v;renderGrid();$('#results').scrollIntoView()});
+$('#seeAll').addEventListener('click',()=>{showAll=true;renderGrid();$('#results').scrollIntoView()});
+$('#clr').addEventListener('click',clearAll);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(b)toast(b.dataset.demo)});
+$('#qf').addEventListener('submit',e=>{e.preventDefault();toast('In the live portal, this request lands on your dashboard.');e.target.reset()});
+$('#mf').addEventListener('submit',e=>{e.preventDefault();toast('In the live dashboard, this goes straight to Demian.');e.target.reset()});
+
+const GSVG='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30v-5l4-8c.6-1.2 1.8-2 3.2-2h21.6c1.4 0 2.6.8 3.2 2l4 8v5"/><path d="M4 30h40v5a2 2 0 0 1-2 2h-3M9 37H6a2 2 0 0 1-2-2"/><circle cx="14" cy="36" r="3.5"/><circle cx="34" cy="36" r="3.5"/><path d="M17.5 36h13M10 25h28"/></svg>';
+let G={cars:[{y:2015,make:'Toyota',model:'RAV4'}],on:0};try{const s=JSON.parse(localStorage.getItem('bar-garage2')||'null');if(s&&Array.isArray(s.cars))G=s}catch(e){}
+const saveG=()=>{try{localStorage.setItem('bar-garage2',JSON.stringify(G))}catch(e){}};
+const car=()=>G.cars[G.on]||null;
+const carName=c=>c.y+' '+c.make+' '+c.model;
+const fitsCar=(i,c)=>!!c&&c.model===i.model&&fixMake(i.make)===c.make&&c.y>=i.y1&&c.y<=i.y2;
+function renderGarage(){const c=car();
+  $('#glinkT').textContent=c?('My Garage · '+c.model):'My Garage';
+  $('#gbody').innerHTML=`<div class="gl">${GSVG}<span>My Garage<b>${c?'Showing fit for your '+esc(carName(c)):'Save your car. Every part tells you if it fits.'}</b></span></div><div class="acts"><a class="gbtn" href="#garage" style="display:inline-flex;align-items:center;text-decoration:none">${c?'Open My Garage':'Set up My Garage'}</a></div>`;
+  renderGP()}
+function renderGP(){const c=car(),el=$('#gp');if(!el)return;
+  const sel=`<div class="addf" id="gAddF"><select id="gY" aria-label="Year">${(()=>{let o='<option value="">Year</option>';for(let y=2026;y>=1995;y--)o+=`<option>${y}</option>`;return o})()}</select><select id="gM" aria-label="Make"><option value="">Make</option>${[...new Set(allParts().map(i=>fixMake(i.make)))].sort().map(m=>`<option>${esc(m)}</option>`).join('')}</select><select id="gMo" aria-label="Model"><option value="">Model</option></select><button class="gbtn" id="gSave">Add to garage</button></div>`;
+  if(!c){el.innerHTML=`<div class="k">My Garage</div><h2>Your car, your parts.</h2><p class="sub2">Add the car you drive and every part tells you if it fits.</p><div class="noimg">Add a car to see it here</div><div class="cars" style="margin-top:26px"><button class="add" id="gOpen">+ Add a car</button></div>${sel}`;return}
+  const F=allParts().filter(i=>fitsCar(i,c)),isRav=c.make==='Toyota'&&c.model==='RAV4'&&c.y>=2013&&c.y<=2018;
+  const spot=p=>{const t=p.part.toLowerCase();if(t.includes('mirror'))return[80,38,'l','Driver mirror'];if(t.includes('visor'))return[62,22,'r','Sun visor'];if(t.includes('ecm')||t.includes('engine'))return[94,57,'l','Engine computer'];return null};
+  const hots=isRav?F.map(p=>{const s=spot(p);return s?`<a class="hot ${s[2]}" href="#gp-${esc(p.id)}" style="left:${s[0]}%;top:${s[1]}%"><i></i><span>${esc(s[3])} · ${money(p.price)}</span></a>`:''}).join(''):'';
+  el.innerHTML=`<div class="k">My Garage</div><h2>${esc(carName(c))}</h2>
+  ${isRav?`<div class="stage"><div class="car"><img src="rav4.webp" alt="Toyota RAV4, side view">${hots}</div><div class="floor"></div></div>`:`<div class="noimg">Vehicle photo appears here in the live store</div>`}
+  <div class="specs"><div><b>${F.length}</b><span>${F.length===1?'part':'parts'} in stock that fit</span></div><div><b>6 mo</b><span>Standard warranty</span></div><div><b>Free</b><span>Pickup in Biloxi</span></div></div>
+  <div class="cars">${G.cars.map((x,n)=>`<button class="${n===G.on?'on':''}" data-pick="${n}">${esc(carName(x))}</button>`).join('')}<button class="add" id="gOpen">+ Add a car</button></div>${sel}
+  <button class="rmv" data-del="${G.on}">Remove this car</button>
+  ${isRav?OWN(c):''}
+  <div class="pcards"><h3>Parts that fit your ${esc(c.model)}</h3>${F.length?F.map(p=>`<article class="pc" id="gp-${esc(p.id)}">
+    <div class="pci"><img src="${esc(p.img||(p.id+'.jpg'))}" alt="">${p.cap?`<span class="pcap">${esc(p.cap)}</span>`:''}</div>
+    <div class="pcb"><span class="fitok">✓ Fits your ${esc(carName(c))}</span>
+      <h4>${esc(p.t||p.part)}</h4>
+      <div class="chips"><span>${esc(fits(p))}</span>${p.side?`<span>${esc(p.side)}</span>`:''}${(p.chips||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+      ${p.desc?`<p class="pd2">${esc(p.desc)}</p>`:''}
+      <dl class="spec"><dt>Condition</dt><dd>Used, factory (OEM)</dd><dt>Warranty</dt><dd>6-month standard</dd><dt>Delivery</dt><dd>UPS, freight or free pickup</dd><dt>Ref #</dt><dd>${esc(p.ref)}</dd></dl>
+    </div>
+    <div class="pcp"><b>${money(p.price)}</b><span>In stock · 1 available</span><button data-demo="Checkout is turned off in this preview.">Add to cart</button><button class="o" data-demo="In the live store, this checks the part against your VIN.">Check my VIN</button></div>
+  </article>`).join(''):'<p class="note">No parts in this preview fit this car. The live store checks all 7,040.</p>'}</div>
+  ${isRav?'<p class="credit">Vehicle photo: SSJF01, Wikimedia Commons, CC0. In the live store, each customer sees their own vehicle.</p>':''}`;if(isRav&&typeof ownPane==='function')ownPane('rec')}
+const allParts=()=>D.items.concat(D.extra||[]);
+function addCar(c){if(!G.cars.some(x=>carName(x)===carName(c)))G.cars.push(c);G.on=G.cars.findIndex(x=>carName(x)===carName(c));saveG();renderGarage();renderGrid();if(document.getElementById('v-part').classList.contains('on'))route();toast(carName(c)+' is in your garage.')}
+$('#gp').addEventListener('click',e=>{const a=e.target.closest('a.hot');if(a){e.preventDefault();const r=document.getElementById(a.getAttribute('href').slice(1));if(r)r.scrollIntoView({behavior:'smooth',block:'center'});return}const t=e.target.closest('button');if(!t)return;
+  if(t.id==='gTry')addCar({y:2019,make:'Chevrolet',model:'Malibu'});
+  else if(t.id==='gOpen'){$('#gAddF').classList.add('on')}
+  else if(t.id==='gSave'){const y=+$('#gY').value,m=$('#gM').value,mo=$('#gMo').value;if(!y||!m||!mo){toast('Choose year, make and model.');return}addCar({y,make:m,model:mo})}
+  else if(t.dataset.pick){G.on=+t.dataset.pick;saveG();renderGarage();renderGrid()}
+  else if(t.dataset.del){G.cars.splice(+t.dataset.del,1);G.on=0;saveG();renderGarage();renderGrid()}});
+$('#gp').addEventListener('change',e=>{if(e.target.id==='gM'){const m=e.target.value;$('#gMo').innerHTML='<option value="">Model</option>'+[...new Set(allParts().filter(i=>fixMake(i.make)===m).map(i=>i.model))].sort().map(x=>`<option>${esc(x)}</option>`).join('')}});
+
+function renderCalc(){const p=+$('#cP').value,n=+$('#cN').value;const eb=p*0.115+0.40,st=p*0.029+0.30,yr=(eb-st)*n*12;
+  $('#cPv').textContent='$'+p;$('#cNv').textContent=n;$('#cOut').textContent='$'+Math.round(yr).toLocaleString();$('#cSub').textContent='more a year kept on '+n+' store orders a month at $'+p}
+['#cP','#cN'].forEach(s=>$(s).addEventListener('input',renderCalc));renderCalc();
+
+const RV={spec:[['2.5L 4-cyl','Engine'],['176 hp','Horsepower'],['6-speed','Automatic'],['FWD or AWD','Drive'],['24/31 mpg','City/hwy, FWD'],['0W-20','Synthetic oil, 4.6 qt']],
+recalls:[['Possible loss of power steering','NHTSA 15V144000 · filed March 2015',['A part in the electric power steering could fail and turn off the steering assist, making the wheel much harder to turn.','Covers certain 2014–2015 RAV4s, along with some 2015 Camry and Highlander models.','Owners were notified in May 2015. Recall repairs are free at any Toyota dealer.']],
+['12-volt battery short circuit','NHTSA 23V734000 · filed November 2023',['A short in the 12-volt battery system could raise the risk of a fire.','Some owners reported the repair part was not available right away, so call the dealer first.','Recall repairs are free at any Toyota dealer.']],
+['Accessory trailer light module','NHTSA 15V011000 · filed January 2015',['Affects 2013–2015 RAV4s built June 1, 2013 to December 29, 2014 and fitted with an accessory trailer light module.','Issued by Southeast Toyota Distributors, a regional Toyota distributor.','Owners were notified in March 2015.']]],
+probs:[['Brakes','Early wear, squeaks and rotor pulsation',['Owners describe brakes wearing out quickly on short-trip driving, squeaking when cold, and pulsing when stopping.','Usually means rotors and pads. Worth checking at every tire rotation.']],
+['Power liftgate','The automatic rear hatch stops working',['Owners report the power hatch that won\'t open or close from the button or the key fob.','Repairs to the motor and struts can run into four figures new. A good used assembly saves a lot.']],
+['Tire pressure sensors','Sensors fail or the warning won\'t reset',['A sensor dies, or the light stays on after new tires.','Often fixed by replacing one sensor and relearning it to the car.']],
+['Battery and electrical','Battery and wiring complaints',['Owners report weak batteries and a battery that can shift and wear the positive cable.','Tied in with the 2023 12-volt battery recall above.']]],
+maint:[['Tire rotation',5000],['Oil and filter, 0W-20 synthetic',10000],['Engine air filter',15000],['Cabin air filter',15000]],
+faq:[['What oil does a 2015 Toyota RAV4 take?','0W-20 synthetic. Oil capacity for the 2.5L engine is 4.6 quarts.'],['How often should I change the oil in a 2015 RAV4?','Toyota\'s interval with 0W-20 synthetic is every 10,000 miles or 12 months, whichever comes first. Change it sooner if you mostly drive short trips.'],['Will a 2014 engine computer fit my 2015 RAV4?','Our gasoline ECM, Ref # 1757302, fits 2014 and 2015 RAV4s. Engine computers often need programming to your VIN, so check with your mechanic first.'],['Does the 2015 RAV4 have open recalls?','NHTSA lists 4 recall campaigns for the 2015 RAV4, including power steering and a 12-volt battery recall. Enter your VIN at nhtsa.gov/recalls to see if yours is fixed.'],['Can I pick up RAV4 parts in Biloxi?','Yes. Pickup is free at 13464 Scruggs Ln, Biloxi, weekdays 8 to 5. We also ship UPS or freight.']]};
+function OWN(c){return `<div class="own2"><h3>Your ${esc(c.model)}, at a glance</h3><p class="lead2">Specs, safety recalls, known problems and service, all in one place. It's a reason to come back that isn't just buying parts.</p>
+  <div class="specbar">${RV.spec.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+  <div class="seg" id="ownSeg"><button class="on" data-p="rec">Recalls · 4</button><button data-p="prob">Common problems</button><button data-p="mnt">Maintenance</button><button data-p="faq">Owner questions</button></div>
+  <div class="pane" id="ownPane"></div>
+  <p class="srcs">Sources: NHTSA recall campaigns; Consumer Reports owner-reported trouble spots; Toyota's 0W-20 maintenance guidance; specs from Toyota and Kelley Blue Book. In the live store, recalls check against the customer's own VIN.</p></div>`}
+function ownPane(p){const el=$('#ownPane');if(!el)return;document.querySelectorAll('#ownSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(p==='rec')el.innerHTML='<div class="acc">'+RV.recalls.map(([b,s,L],n)=>`<details ${n===0?'open':''}><summary><span class="dot"></span><span class="st3"><b>${esc(b)}</b><small>${esc(s)}</small></span></summary><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')+'</div>'+`<div class="rc"><span class="dot" style="background:#8a8e92"></span><div><b>+1 more campaign</b><span>Recall repairs are free at any Toyota dealer. Enter your VIN at nhtsa.gov/recalls to see which apply to yours.</span></div></div>`;
+  if(p==='prob')el.innerHTML=`<div class="acc">${RV.probs.map(([b,s,L])=>`<details><summary><span class="dot" style="background:#f0a63a"></span><span class="st3"><b>${esc(b)}</b><small>${esc(s)}</small></span></summary><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div><p class="note" style="margin-top:12px">From owner reports. In the live store, each problem links to the parts in stock that fix it.</p>`;
+  if(p==='mnt'){let mi=98000;try{mi=+localStorage.getItem('bar-miles')||98000}catch(e){}
+    el.innerHTML=`<div class="mi"><label for="miIn"><b>Your mileage</b></label><input id="miIn" type="number" inputmode="numeric" min="0" step="500" value="${mi}"><span class="note">Change it to see what's due.</span></div><div id="mRows"></div>`;
+    const draw=()=>{const m=Math.max(0,+$('#miIn').value||0);try{localStorage.setItem('bar-miles',m)}catch(e){}
+      $('#mRows').innerHTML=RV.maint.map(([n,iv])=>{const since=m%iv,left=iv-since,due=left<=1000;return `<div class="mrow ${due?'due':''}"><div><b>${esc(n)}</b><div class="note">Every ${iv.toLocaleString()} miles</div></div><div class="bar"><i style="width:${(since/iv*100).toFixed(0)}%"></i></div><div class="st2">${due?'Due now':left.toLocaleString()+' mi to go'}</div></div>`}).join('')};
+    draw();$('#miIn').addEventListener('input',draw)}
+  if(p==='faq')el.innerHTML=`<div class="faq">${RV.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div><p class="note">Answers like these, written plainly on each vehicle page, are what Google and AI assistants pull from. That's how a store gets quoted when someone asks "what oil does my RAV4 take?"</p>`}
+$('#gp').addEventListener('click',e=>{const b=e.target.closest('#ownSeg button');if(b)ownPane(b.dataset.p)});
+(()=>{try{const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":RV.faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))});document.head.appendChild(s)}catch(e){}})();
+function renderPortal2(){const it=id=>D.items.find(i=>i.id===id);
+  const O=[['327463819659','Pulled',2,'Delivery run, tomorrow AM'],['366691737204','Out for delivery',3,'On the truck now']];
+  $('#olist').innerHTML=O.map(([id,s,k,n])=>{const i=it(id);return i?`<div class="oi"><img src="${esc(i.id)}.jpg" alt=""><div><b>${esc(i.part)}</b><div class="m">${esc(fits(i))} · Ref # ${esc(i.ref)} · ${money(i.price)}</div><div class="m">${esc(n)}</div></div><div class="trk">${['Ordered','Pulled','Out for delivery','Delivered'].map((x,j)=>`<span class="${j<k?'d':''}">${x}</span>`).join('')}</div></div>`:''}).join('');
+  const H=[['Dec 2','327485623096','Delivery run'],['Nov 24','366850266761','Pickup'],['Nov 18','327492545357','Delivery run'],['Nov 6','327492439813','UPS']];
+  $('#hrows').innerHTML=H.map(([d,id,dl])=>{const i=it(id);return i?`<tr><td>${d}</td><td>${esc(i.part)}<br><span class="note">${esc(fits(i))}</span></td><td>${esc(i.ref)}</td><td>${dl}</td><td class="n">${money(Math.round(i.price*0.9*100)/100)}</td><td><button class="btn ghost" style="min-height:32px;padding:0 10px;font-size:13px" data-demo="In the live portal, this puts the same part back in the cart if one is in stock.">Reorder</button></td></tr>`:''}).join('')}
+
+(function(){const sub={vin:'Matched from VIN ending in 4471 · 2 parts in stock',ymm:'2019 · Ram · 1500 · 2 parts in stock',part:'Parts for this truck · type a part to narrow it down'};
+ $('#vtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#vtabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.vm').forEach(v=>v.classList.toggle('on',v.id==='vm-'+b.dataset.m));$('#vmsub').textContent=sub[b.dataset.m];if(b.dataset.m!=='part'){$('#ptq').value='';filt()}});
+ function filt(){const q=$('#ptq').value.trim().toLowerCase();let n=0;document.querySelectorAll('#ptres .pt-row').forEach(r=>{const ok=!q||r.querySelector('.nm').textContent.toLowerCase().includes(q);r.style.display=ok?'':'none';if(ok)n++});let x=$('#ptnone');if(!n){if(!x){x=document.createElement('div');x.id='ptnone';x.className='pt-none';$('#ptres').after(x)}x.innerHTML='<b>Not on the shelf for this truck right now.</b> In the live portal, one tap sends Biloxi Auto a quote request with the VIN, and you get an alert when one comes in.'}else if(x)x.remove();if($('#vm-part').classList.contains('on'))$('#vmsub').textContent=q?(n+' part'+(n===1?'':'s')+' matching “'+$('#ptq').value.trim()+'”'):sub.part}
+ $('#ptq').addEventListener('input',filt);$('#ptqb').addEventListener('click',filt);$('#ptq').addEventListener('keydown',e=>{if(e.key==='Enter')filt()});
+})();
+$('#ptSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#ptSeg button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ppane').forEach(p=>p.classList.toggle('on',p.id==='pq-'+b.dataset.q))});
+window.addEventListener('hashchange',route);
+route();
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;fillFinder();renderHome();renderGarage();renderGrid();renderDash();renderDash2();renderPortal();renderPortal2();renderGrowth();route()}).catch(()=>{$('#grid').innerHTML='<div class="empty">The parts list did not load. Refresh the page to try again.</div>'});
+}
+</script>
+</body>
+</html>
