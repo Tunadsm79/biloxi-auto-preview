@@ -845,6 +845,15 @@ ol.fx{padding-left:20px}ol.fx li{margin-bottom:10px}
 .seg{display:inline-flex;gap:4px;background:light-dark(#e7e9ec,#232528);border-radius:8px;padding:4px;margin:26px 0 14px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;border-radius:6px;padding:9px 16px;font-size:14px;font-weight:500;color:var(--mute);min-height:38px}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0000001f}
+.secs{display:grid;gap:10px;margin-top:18px}
+.osec{background:var(--card);border-radius:12px;border:1px solid light-dark(#e3e5e8,#2c2f33);box-shadow:0 6px 18px #0000000d}
+.osec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:12px minmax(0,1fr) 22px;gap:14px;align-items:center;padding:14px 16px;min-height:56px}
+.osec>summary::-webkit-details-marker{display:none}
+.osec>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;justify-self:center}
+.osec[open]>summary::after{transform:rotate(-135deg)}
+.osec .sdot{width:12px;height:12px;border-radius:50%}
+.osec>summary b{display:block;font-size:17px}.osec>summary small{font-size:13px;color:var(--mute)}
+.secb{padding:0 18px 16px;border-top:1px solid var(--line)}
 .pane{background:var(--card);border-radius:12px;border:1px solid light-dark(#e3e5e8,#2c2f33);box-shadow:0 12px 30px #0000000f;padding:22px}
 .rc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.rc:last-child{border-bottom:0}
 .rc .dot{width:12px;height:12px;border-radius:50%;background:#d7262e;margin-top:6px}.rc b{display:block}.rc span{font-size:14px;color:var(--mute)}
@@ -870,7 +879,7 @@ ol.fx{padding-left:20px}ol.fx li{margin-bottom:10px}
 .pcp b{font:500 30px/1 Archivo,sans-serif}.pcp span{font-size:13px;color:var(--ok);margin-bottom:6px}
 .pcp button{min-height:42px;border-radius:4px;border:0;background:#171a20;color:#fff;font-weight:500;font-size:14px}.pcp button.o{background:light-dark(#f1f2f4,#26282b);color:var(--ink)}
 @media(max-width:900px){.pc{grid-template-columns:160px minmax(0,1fr)}.pcp{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px;flex-direction:row;flex-wrap:wrap;align-items:center}.pcp b{margin-right:auto}.pcp span{margin:0}}
-@media(max-width:560px){.pc{grid-template-columns:1fr}.pci img{aspect-ratio:4/3}}
+@media(max-width:560px){.pc{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px}.pci img{aspect-ratio:1/1}.pcap{display:none}.pc .chips,.pc .spec,.pc .pd2{display:none}.pcb h4{font-size:17px;margin:6px 0 0}.fitok{font-size:12px;padding:3px 8px}.pcp b{font-size:24px}.pcp button{min-height:40px;padding:0 14px}.pcp button.o{display:none}.pcp span{font-size:12px}.own2 .lead2{display:none}.srcs{font-size:11px}}
 .rmv{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;margin-top:10px}
 .credit{font-size:12px;color:var(--mute);margin-top:22px}
 @media(max-width:700px){.hot span{display:none}.addf{grid-template-columns:1fr}.row{grid-template-columns:64px minmax(0,1fr) auto}.row .th{width:64px;height:64px}.row button{grid-column:1/-1}}
@@ -1031,7 +1040,7 @@ function renderGP(){const c=car(),el=$('#gp');if(!el)return;
     </div>
     <div class="pcp"><b>${money(p.price)}</b><span>In stock · 1 available</span><button data-demo="Checkout is turned off in this preview.">Add to cart</button><button class="o" data-demo="In the live store, this checks the part against your VIN.">Check my VIN</button></div>
   </article>`).join(''):'<p class="note">No parts in this preview fit this car. The live store checks all 7,040.</p>'}</div>
-  ${isRav?'<p class="credit">Vehicle photo: SSJF01, Wikimedia Commons, CC0. In the live store, each customer sees their own vehicle.</p>':''}`;if(isRav&&typeof ownPane==='function')ownPane('rec')}
+  ${isRav?'<p class="credit">Vehicle photo: SSJF01, Wikimedia Commons, CC0. In the live store, each customer sees their own vehicle.</p>':''}`;if(isRav&&typeof ownPane==='function')['rec','prob','mnt','faq'].forEach(ownPane)}
 const allParts=()=>D.items.concat(D.extra||[]);
 function addCar(c){if(!G.cars.some(x=>carName(x)===carName(c)))G.cars.push(c);G.on=G.cars.findIndex(x=>carName(x)===carName(c));saveG();renderGarage();renderGrid();if(document.getElementById('v-part').classList.contains('on'))route();toast(carName(c)+' is in your garage.')}
 $('#gp').addEventListener('click',e=>{const a=e.target.closest('a.hot');if(a){e.preventDefault();const r=document.getElementById(a.getAttribute('href').slice(1));if(r)r.scrollIntoView({behavior:'smooth',block:'center'});return}const t=e.target.closest('button');if(!t)return;
@@ -1058,11 +1067,10 @@ maint:[['Tire rotation',5000],['Oil and filter, 0W-20 synthetic',10000],['Engine
 faq:[['What oil does a 2015 Toyota RAV4 take?','0W-20 synthetic. Oil capacity for the 2.5L engine is 4.6 quarts.'],['How often should I change the oil in a 2015 RAV4?','Toyota\'s interval with 0W-20 synthetic is every 10,000 miles or 12 months, whichever comes first. Change it sooner if you mostly drive short trips.'],['Will a 2014 engine computer fit my 2015 RAV4?','Our gasoline ECM, Ref # 1757302, fits 2014 and 2015 RAV4s. Engine computers often need programming to your VIN, so check with your mechanic first.'],['Does the 2015 RAV4 have open recalls?','NHTSA lists 4 recall campaigns for the 2015 RAV4, including power steering and a 12-volt battery recall. Enter your VIN at nhtsa.gov/recalls to see if yours is fixed.'],['Can I pick up RAV4 parts in Biloxi?','Yes. Pickup is free at 13464 Scruggs Ln, Biloxi, weekdays 8 to 5. We also ship UPS or freight.']]};
 function OWN(c){return `<div class="own2"><h3>Your ${esc(c.model)}, at a glance</h3><p class="lead2">Specs, safety recalls, known problems and service, all in one place. It's a reason to come back that isn't just buying parts.</p>
   <div class="specbar">${RV.spec.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
-  <div class="seg" id="ownSeg"><button class="on" data-p="rec">Recalls · 4</button><button data-p="prob">Common problems</button><button data-p="mnt">Maintenance</button><button data-p="faq">Owner questions</button></div>
-  <div class="pane" id="ownPane"></div>
+  <div class="secs">${[['rec','Recalls','4 safety recalls on file','#d7262e'],['prob','Common problems','What owners report most','#f0a63a'],['mnt','Maintenance','See what\'s due at your mileage','#171a20'],['faq','Owner questions','Quick answers about this model','#6b6f73']].map(([k,t,d,c])=>`<details class="osec"><summary><span class="sdot" style="background:${c}"></span><span><b>${t}</b><small>${d}</small></span></summary><div class="secb" id="ownPane-${k}"></div></details>`).join('')}</div>
   <p class="srcs">Sources: NHTSA recall campaigns; Consumer Reports owner-reported trouble spots; Toyota's 0W-20 maintenance guidance; specs from Toyota and Kelley Blue Book. In the live store, recalls check against the customer's own VIN.</p></div>`}
-function ownPane(p){const el=$('#ownPane');if(!el)return;document.querySelectorAll('#ownSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
-  if(p==='rec')el.innerHTML='<div class="acc">'+RV.recalls.map(([b,s,L],n)=>`<details ${n===0?'open':''}><summary><span class="dot"></span><span class="st3"><b>${esc(b)}</b><small>${esc(s)}</small></span></summary><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')+'</div>'+`<div class="rc"><span class="dot" style="background:#8a8e92"></span><div><b>+1 more campaign</b><span>Recall repairs are free at any Toyota dealer. Enter your VIN at nhtsa.gov/recalls to see which apply to yours.</span></div></div>`;
+function ownPane(p){const el=$('#ownPane-'+p);if(!el)return;
+  if(p==='rec')el.innerHTML='<div class="acc">'+RV.recalls.map(([b,s,L],n)=>`<details><summary><span class="dot"></span><span class="st3"><b>${esc(b)}</b><small>${esc(s)}</small></span></summary><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')+'</div>'+`<div class="rc"><span class="dot" style="background:#8a8e92"></span><div><b>+1 more campaign</b><span>Recall repairs are free at any Toyota dealer. Enter your VIN at nhtsa.gov/recalls to see which apply to yours.</span></div></div>`;
   if(p==='prob')el.innerHTML=`<div class="acc">${RV.probs.map(([b,s,L])=>`<details><summary><span class="dot" style="background:#f0a63a"></span><span class="st3"><b>${esc(b)}</b><small>${esc(s)}</small></span></summary><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div><p class="note" style="margin-top:12px">From owner reports. In the live store, each problem links to the parts in stock that fix it.</p>`;
   if(p==='mnt'){let mi=98000;try{mi=+localStorage.getItem('bar-miles')||98000}catch(e){}
     el.innerHTML=`<div class="mi"><label for="miIn"><b>Your mileage</b></label><input id="miIn" type="number" inputmode="numeric" min="0" step="500" value="${mi}"><span class="note">Change it to see what's due.</span></div><div id="mRows"></div>`;
@@ -1070,7 +1078,7 @@ function ownPane(p){const el=$('#ownPane');if(!el)return;document.querySelectorA
       $('#mRows').innerHTML=RV.maint.map(([n,iv])=>{const since=m%iv,left=iv-since,due=left<=1000;return `<div class="mrow ${due?'due':''}"><div><b>${esc(n)}</b><div class="note">Every ${iv.toLocaleString()} miles</div></div><div class="bar"><i style="width:${(since/iv*100).toFixed(0)}%"></i></div><div class="st2">${due?'Due now':left.toLocaleString()+' mi to go'}</div></div>`}).join('')};
     draw();$('#miIn').addEventListener('input',draw)}
   if(p==='faq')el.innerHTML=`<div class="faq">${RV.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div><p class="note">Answers like these, written plainly on each vehicle page, are what Google and AI assistants pull from. That's how a store gets quoted when someone asks "what oil does my RAV4 take?"</p>`}
-$('#gp').addEventListener('click',e=>{const b=e.target.closest('#ownSeg button');if(b)ownPane(b.dataset.p)});
+
 (()=>{try{const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":RV.faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))});document.head.appendChild(s)}catch(e){}})();
 function renderPortal2(){const it=id=>D.items.find(i=>i.id===id);
   const O=[['327463819659','Pulled',2,'Delivery run, tomorrow AM'],['366691737204','Out for delivery',3,'On the truck now']];
