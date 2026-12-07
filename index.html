@@ -47,7 +47,7 @@ nav.tabs a:hover{border-color:var(--ink)}
 nav.tabs a.on{background:#f0a63a;border-color:#f0a63a;color:#1b1b1b}
 .view{display:none}.view.on{display:block}
 </style>
-<div class="pv"><div class="wrap"><b>Private preview for Biloxi Auto Recycling</b><span>Prepared by Demian San Martin, Gulfport. Parts and photos come from your public eBay listings. Nothing here is live.</span></div></div>
+<div class="pv"><div class="wrap"><b>Private preview for Biloxi Auto Recycling</b><span>Prepared by Demian San Martin, Gulfport. Parts and photos come from your public eBay listings. Nothing here is live.</span><a class="sitpv" href="#" data-sit>Let's sit down &rarr;</a></div></div>
 <header class="hd"><div class="wrap">
   <a class="logo" href="#welcome"><span><span class="n">BILOXI AUTO RECYCLING</span><small>Clean used auto parts since 1976</small></span></a>
   <a class="glink" href="#garage"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30v-5l4-8c.6-1.2 1.8-2 3.2-2h21.6c1.4 0 2.6.8 3.2 2l4 8v5"/><path d="M4 30h40v5a2 2 0 0 1-2 2h-3M9 37H6a2 2 0 0 1-2-2"/><circle cx="14" cy="36" r="3.5"/><circle cx="34" cy="36" r="3.5"/></svg><span id="glinkT">My Garage</span></a>
@@ -55,7 +55,7 @@ nav.tabs a.on{background:#f0a63a;border-color:#f0a63a;color:#1b1b1b}
   <div class="contact"><strong>228-392-4980</strong>13464 Scruggs Ln, Biloxi · Mon–Fri 8–5</div>
 </div></header>
 <nav class="tabs"><div class="wrap" id="tabs">
-  <span class="lbl">Explore this preview:</span><a href="#welcome">Start</a><a href="#store">Store</a><a href="#garage">My Garage</a><a href="#dashboard">Your dashboard</a><a href="#shops">Repair shops</a><a href="#growth">Growth report</a><a href="#marketing">Marketing plan</a><a href="#about">About me</a>
+  <span class="lbl">Explore this preview:</span><a href="#welcome">Start</a><a href="#store">Store</a><a href="#garage">My Garage</a><a href="#dashboard">Your dashboard</a><a href="#shops">Repair shops</a><a href="#growth">Growth report</a><a href="#marketing">Marketing plan</a><a href="#about">About me</a><a class="sitnav" href="#" data-sit>Let's sit down</a>
 </div></nav>
 
 <style>
@@ -791,61 +791,8 @@ ol.fx{padding-left:20px}ol.fx li{margin-bottom:10px}
 
 <div class="wrap gsec">
   <div class="offer2">
-    <div><h2 class="sec-h">Let's sit down</h2><p class="h3sub" style="margin-top:8px">Twenty minutes, in your office or mine. We walk through this preview together, and I ask a few questions about how phone sales and Hollander work at the yard today.</p><p style="margin-top:16px"><a class="btn" href="#meet" style="display:inline-flex;align-items:center;text-decoration:none" onclick="document.getElementById('meet').scrollIntoView({behavior:'smooth'});return false">Pick a time to sit down</a></p></div>
+    <div><h2 class="sec-h">Let's sit down</h2><p class="h3sub" style="margin-top:8px">Twenty minutes, in your office or mine. We walk through this preview together, and I ask a few questions about how phone sales and Hollander work at the yard today.</p><p style="margin-top:16px"><a class="btn" href="#" data-sit style="display:inline-flex;align-items:center;text-decoration:none">Pick a time to sit down</a></p></div>
     <div class="ofbox"><h3 style="color:#fff">Founding client</h3><div class="p">$750 setup</div><p>Then $499 a month: your store, the eBay sync, your dashboard, Google listings, the shop portal, and monthly marketing and pricing work.</p><p>Your Shopify plan and any ad spend are billed to you directly.</p><p style="margin-top:12px"><strong>Demian San Martin</strong> · Coastal Mississippi Systems · Gulfport, MS</p></div>
-  </div>
-  <div class="meet" id="meet">
-    <style>
-    .meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;margin-top:28px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:6px;padding:clamp(18px,3vw,30px)}
-    .meet h3{font:800 26px/1.1 "Archivo Narrow",sans-serif;margin:0 0 8px}
-    .meet .mi{color:var(--mute);font-size:15px}
-    .meet .direct{margin-top:16px;display:grid;gap:8px;font-size:15px}
-    .meet .direct a{color:var(--ink);font-weight:700;text-decoration:none}
-    .mf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .mf label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--mute)}
-    .mf input,.mf select,.mf textarea{min-height:44px;border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400}
-    .mf textarea{min-height:90px;resize:vertical}
-    .mf .full{grid-column:1/-1}
-    .mf .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-    .mf .fine{font-size:12px;color:var(--mute)}
-    #mfok{display:none;grid-column:1/-1;padding:12px 14px;border-radius:4px;background:light-dark(#e8f4ec,#16301f);color:var(--ok);font-weight:700}
-    @media(max-width:820px){.meet{grid-template-columns:1fr}.mf{grid-template-columns:1fr}}
-    </style>
-    <div>
-      <h3>Pick a time to sit down</h3>
-      <p class="mi">Tell me when works and where. I'll come to the yard on Scruggs Lane, or we can meet wherever is easier for you. I'll confirm by email the same day.</p>
-      <div class="direct">
-        <div>Email: <a href="mailto:demiansanmartin746@gmail.com?subject=Biloxi%20Auto%20preview%20-%20let%27s%20sit%20down">demiansanmartin746@gmail.com</a></div>
-        <div>Call or text: <a href="tel:+12282136992">228-213-6992</a></div>
-        <div>Demian San Martin · Gulfport, MS</div>
-      </div>
-    </div>
-    <form class="mf" id="mf" onsubmit="return mfSend(event,'mail')">
-      <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Your role<input name="role" placeholder="Owner, manager, sales…"></label>
-      <label>Email<input name="email" type="email" autocomplete="email"></label>
-      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-      <label>Best day<input name="day" type="date"></label>
-      <label>Best time<select name="time"><option>Morning (8–11)</option><option>Midday (11–1)</option><option>Afternoon (1–5)</option><option>Any time</option></select></label>
-      <label class="full">Where<select name="where"><option>Come to the yard (13464 Scruggs Ln)</option><option>Meet somewhere else nearby</option><option>Video call first</option></select></label>
-      <label class="full">Anything I should know first?<textarea name="note" placeholder="Questions, who else should be there, what you'd want to see…"></textarea></label>
-      <div id="mfok">Your email is ready to send. Hit send in your email app and I'll confirm the same day.</div>
-      <div class="acts">
-        <button class="btn" type="submit">Request a sit-down</button>
-        <button class="btn ghost" type="button" onclick="mfSend(event,'gmail')">Send with Gmail instead</button>
-        <span class="fine">Opens a ready-to-send email to me. Nothing is stored on this page.</span>
-      </div>
-    </form>
-    <script>
-    function mfSend(e,how){e.preventDefault();var f=document.getElementById('mf');if(!f.name.value.trim()){f.name.focus();f.reportValidity&&f.reportValidity();return false}
-    var d=f.day.value?new Date(f.day.value+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):'Flexible';
-    var sub='Biloxi Auto preview: sit-down request from '+f.name.value.trim();
-    var body='Name: '+f.name.value+'\nRole: '+(f.role.value||'-')+'\nEmail: '+(f.email.value||'-')+'\nPhone: '+(f.phone.value||'-')+'\nBest day: '+d+'\nBest time: '+f.time.value+'\nWhere: '+f.where.value+'\n\n'+(f.note.value||'');
-    var to='demiansanmartin746@gmail.com';
-    var url=how==='gmail'?'https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body):'mailto:'+to+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
-    if(how==='gmail'){window.open(url,'_blank','noopener')}else{location.href=url}
-    document.getElementById('mfok').style.display='block';return false}
-    </script>
   </div>
 </div>
 </section>
@@ -973,6 +920,90 @@ ol.fx{padding-left:20px}ol.fx li{margin-bottom:10px}
   </div>
   <div class="fb"><span>© Biloxi Auto Recycling, Inc.</span><span>Store preview prepared by Demian San Martin, Coastal Mississippi Systems</span></div>
 </div></footer>
+<a class="sitfab" id="sitfab" href="#" data-sit>Let's sit down <span aria-hidden="true">&rarr;</span></a>
+<section class="meetband" id="meetband"><div class="wrap">
+<style>
+.meetband{background:#17191b;padding:clamp(30px,5vw,56px) 0;border-top:6px solid #f0a63a;scroll-margin-top:10px}
+.meetband .kick{color:#f0a63a;font:700 13px/1 "Archivo Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:30px;margin-top:14px}
+.meet h2{font:800 clamp(30px,4vw,44px)/1.05 "Archivo Narrow",sans-serif;color:#fff;margin:8px 0 10px}
+.meet .mi{color:#c9cbcd;font-size:16px;margin:0}
+.meet .direct{margin-top:18px;display:grid;gap:8px;font-size:15px;color:#c9cbcd}
+.meet .direct a{color:#fff;font-weight:700;text-decoration:none}
+.mf{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#fff;color:#141414;border-radius:6px;padding:clamp(16px,2.5vw,24px)}
+.mf label{display:grid;gap:5px;font-size:13px;font-weight:700;color:#5b5b58}
+.mf input,.mf select,.mf textarea{min-height:44px;border:1px solid #cfcec9;border-radius:4px;padding:8px 10px;background:#fafafa;color:#141414;font:inherit;font-weight:400;color-scheme:light}
+.mf textarea{min-height:90px;resize:vertical}
+.mf .full{grid-column:1/-1}
+.mf .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mf .acts .btn{font-size:16px;padding:0 24px}
+.mf .fine{font-size:12px;color:#5b5b58}
+.mf .msg{display:none;grid-column:1/-1;padding:12px 14px;border-radius:4px;font-weight:700}
+.mf .msg.ok{display:block;background:#e8f4ec;color:#1d7a3e}.mf .msg.err{display:block;background:#fbeee6;color:#9a3d10}
+.mf .hp{position:absolute;left:-9999px}
+@media(max-width:820px){.meet{grid-template-columns:1fr}.mf{grid-template-columns:1fr}}
+.sitfab{position:fixed;right:18px;bottom:18px;z-index:50;display:inline-flex;align-items:center;gap:8px;background:#f0a63a;color:#1b1b1b;font:800 16px/1 "Archivo Narrow",sans-serif;letter-spacing:.02em;padding:14px 18px;border-radius:999px;box-shadow:0 10px 24px #0005;text-decoration:none;transition:opacity .2s,transform .2s}
+.sitfab:hover{transform:translateY(-2px)}
+.sitfab.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
+nav.tabs a.sitnav{background:#b45f0f;border-color:#b45f0f;color:#fff}
+.pv a.sitpv{color:#1b1b1b;font-weight:800;margin-left:10px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+</style>
+<div class="kick">From Demian · Coastal Mississippi Systems</div>
+<div class="meet">
+  <div>
+    <h2>Let's sit down.</h2>
+    <p class="mi">Twenty minutes. I'll come to the yard on Scruggs Lane, walk you through this preview, and ask how phone sales and Hollander work for you today. Pick a time and I'll confirm by email the same day.</p>
+    <div class="direct">
+      <div>Email: <a href="mailto:demiansanmartin746@gmail.com?subject=Biloxi%20Auto%20preview%20-%20let%27s%20sit%20down">demiansanmartin746@gmail.com</a></div>
+      <div>Call or text: <a href="tel:+12282136992">228-213-6992</a></div>
+      <div>Demian San Martin · Gulfport, MS</div>
+    </div>
+  </div>
+  <form class="mf" id="sitform" novalidate>
+    <label>Your name *<input name="fullname" required autocomplete="name"></label>
+    <label>Your role<input name="role" placeholder="Owner, manager, sales…"></label>
+    <label>Email *<input name="email" type="email" autocomplete="email"></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Best day<input name="day" type="date"></label>
+    <label>Best time<select name="time"><option>Morning (8–11)</option><option>Midday (11–1)</option><option>Afternoon (1–5)</option><option>Any time</option></select></label>
+    <label class="full">Where<select name="where"><option>Come to the yard (13464 Scruggs Ln)</option><option>Meet somewhere else nearby</option><option>Video call first</option></select></label>
+    <label class="full">Anything I should know first?<textarea name="note" placeholder="Questions, who else should be there, what you'd want to see…"></textarea></label>
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+    <div class="msg" id="mfmsg"></div>
+    <div class="acts">
+      <button class="btn" type="submit" id="mfbtn">Request a sit-down</button>
+      <span class="fine">Goes straight to my inbox. I reply the same day.</span>
+    </div>
+  </form>
+</div>
+<script>
+(function(){
+var f=document.getElementById('sitform'),E=function(n){return f.elements[n]},msg=document.getElementById('mfmsg'),btn=document.getElementById('mfbtn');
+function show(t,c){msg.className='msg '+c;msg.innerHTML=t}
+f.addEventListener('submit',function(e){e.preventDefault();
+  if(!E("fullname").value.trim()){show('Please add your name.','err');E("fullname").focus();return}
+  if(!E("email").value.trim()&&!E("phone").value.trim()){show('Please add an email or phone so I can confirm.','err');E("email").focus();return}
+  if(E("_honey").value)return;
+  var d=E("day").value?new Date(E("day").value+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):'Flexible';
+  var data={name:E("fullname").value,role:E("role").value||'-',email:E("email").value||'-',phone:E("phone").value||'-',best_day:d,best_time:E("time").value,where:E("where").value,note:E("note").value||'-',
+    _subject:'Biloxi Auto preview: sit-down request from '+E("fullname").value.trim(),_template:'table',_captcha:'false'};
+  if(E("email").value)data._replyto=E("email").value;
+  btn.disabled=true;btn.textContent='Sending…';
+  fetch('https://formsubmit.co/ajax/demiansanmartin746@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){if(x.ok&&String(x.j.success)==='true'){show('Got it, thank you. I\'ll confirm by email today. — Demian','ok');f.reset()}else{throw 0}})
+  .catch(function(){var body='Name: '+data.name+'\nRole: '+data.role+'\nEmail: '+data.email+'\nPhone: '+data.phone+'\nBest day: '+d+'\nBest time: '+data.best_time+'\nWhere: '+data.where+'\n\n'+(E("note").value||'');
+    show('That didn\'t go through. <a href="mailto:demiansanmartin746@gmail.com?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body)+'">Send it by email instead</a>, or call or text 228-213-6992.','err')})
+  .finally(function(){btn.disabled=false;btn.textContent='Request a sit-down'});
+});
+function go(e){if(e)e.preventDefault();document.getElementById('meetband').scrollIntoView({behavior:'smooth'})}
+window.sitGo=go;
+document.querySelectorAll('[data-sit]').forEach(function(a){a.addEventListener('click',go)});
+var fab=document.getElementById('sitfab');
+if('IntersectionObserver' in window&&fab){new IntersectionObserver(function(es){fab.classList.toggle('hide',es[0].isIntersecting)},{threshold:.15}).observe(document.getElementById('meetband'))}
+})();
+</script>
+</div></section>
 <div class="toast" id="toast"></div>
 
 <script>
